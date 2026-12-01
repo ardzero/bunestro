@@ -44,3 +44,7 @@ jobs:
       - name: Build create-bunestro
         working-directory: packages/create-bunestro
         run: bun run build
+
+      - name: Typecheck create-bunestro
+        working-directory: packages/create-bunestro
+        run: bun run typecheck
