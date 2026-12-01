@@ -48,7 +48,7 @@
 		"@types/node": "^26.6.11",
 		"@types/yargs": "^17.0.35",
 		"yargs": "^17.7.3",
-		"execa": "^9.6.1",
+		"execa": "^10.2.1",
 		"picocolors": "^1.1.1"
 	}
 }
