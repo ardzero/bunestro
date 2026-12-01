@@ -129,7 +129,7 @@ function replaceReadmeRepoPlaceholder(projectRoot: string, nameForPackage: strin
     writeFileSync(readmePath, content);
 }
 
-function validateProjectName(name: string): string | undefined {
+function validateProjectName(name: string | undefined): string | undefined {
     if (!name) return "Project name is required";
     if (name === ".") return; // Allow current directory
     if (!/^(\.\/)?[a-zA-Z0-9][a-zA-Z0-9-]*$/.test(name)) {
@@ -544,7 +544,7 @@ async function main(): Promise<void> {
             const remoteUrlResponse = await p.text({
                 message: "Enter the remote repository URL:",
                 placeholder: "https://github.com/username/repo.git",
-                validate: (value: string) => {
+                validate: (value) => {
                     if (!value) return "Remote URL is required";
                     if (
                         !value.startsWith("https://github.com/") &&
