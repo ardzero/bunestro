@@ -1,56 +1,56 @@
 {
 	"name": "create-bunestro",
-	"description": "CLI tool to create Astro project using Bunestro template",
-	"author": "Ard Astroid <ardastroid@gmail.com>",
 	"version": "1.2.0",
+	"description": "CLI tool to create Astro project using Bunestro template",
+	"keywords": [
+		"astro",
+		"boilerplate",
+		"bun",
+		"cli",
+		"create-app",
+		"react",
+		"shadcn-ui",
+		"starter",
+		"tailwindcss",
+		"template",
+		"typescript"
+	],
+	"homepage": "https://bunestro.ardastroid.com",
+	"bugs": {
+		"url": "https://github.com/ardzero/bunestro/issues"
+	},
 	"license": "MIT",
+	"author": "Ard Astroid <ardastroid@gmail.com>",
 	"repository": {
 		"type": "git",
 		"url": "git+https://github.com/ardzero/bunestro.git",
 		"directory": "packages/create-bunestro"
 	},
-	"homepage": "https://bunestro.ardastroid.com",
-	"bugs": {
-		"url": "https://github.com/ardzero/bunestro/issues"
-	},
 	"bin": {
 		"create-bunestro": "dist/cli.js"
 	},
-	"type": "module",
 	"files": [
 		"dist",
 		"README.md"
 	],
+	"type": "module",
 	"main": "./dist/cli.js",
 	"scripts": {
 		"build": "bun build cli.ts --outdir dist --target node --minify --sourcemap=external",
 		"typecheck": "tsc --noEmit",
 		"prepublishOnly": "bun run build"
 	},
-	"engines": {
-		"node": ">=22.23.5"
-	},
-	"keywords": [
-		"astro",
-		"react",
-		"typescript",
-		"tailwindcss",
-		"shadcn-ui",
-		"bun",
-		"template",
-		"starter",
-		"cli",
-		"create-app",
-		"boilerplate"
-	],
 	"devDependencies": {
 		"@clack/prompts": "^1.9.0",
 		"@types/bun": "^1.4.5",
 		"@types/node": "^26.6.12",
 		"@types/yargs": "^17.0.35",
-		"yargs": "^18.2.1",
 		"execa": "^10.2.1",
 		"picocolors": "^1.1.1",
-		"typescript": "^7.0.2"
+		"typescript": "^7.0.2",
+		"yargs": "^18.2.1"
+	},
+	"engines": {
+		"node": ">=22.23.5"
 	}
 }

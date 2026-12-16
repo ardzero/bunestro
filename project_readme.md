@@ -50,7 +50,7 @@ npm run dev
 - [Radix UI Primitives](https://www.radix-ui.com/primitives)
 - [Shadcn](https://ui.shadcn.com/) components
 - Tailwind CSS animations using [tailwindcss-motion](https://docs.rombo.co/tailwind)
-- [Prettier](https://prettier.io/) for formating with [tailwind plugin](https://github.com/tailwindlabs/prettier-plugin-tailwindcss) configure
+- [Oxfmt](https://oxc.rs/docs/guide/usage/formatter.html) and [Oxlint](https://oxc.rs/docs/guide/usage/linter.html) for formatting (with Tailwind class sorting) and linting
 
 ## Config
 

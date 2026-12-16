@@ -14,22 +14,16 @@ import { Button } from "@/components/ui/button";
 
 // Safely handle the error message
 const errorMessage =
-	error instanceof Error
-		? error.message
-		: "An unknown error occurred, CODE:5001";
+	error instanceof Error ? error.message : "An unknown error occurred, CODE:5001";
 ---
 
 <Layout>
-	<div
-		class="flex min-h-screen motion-blur-in-[50px] flex-col items-center justify-center"
-	>
+	<div class="flex min-h-screen motion-blur-in-[50px] flex-col items-center justify-center">
 		<h1 class="motion-preset-seesaw text-9xl font-bold">500</h1>
 		<h2 class="text-2xl font-bold">Server Error</h2>
 		<div class="flex flex-wrap items-center justify-center gap-2">
 			<!-- <p class="mt-2">info:</p> -->
-			<code class="mt-2 rounded-md border bg-muted/50 p-2 text-sm">
-				Error: {errorMessage}
-			</code>
+			<code class="mt-2 rounded-md border bg-muted/50 p-2 text-sm">Error: {errorMessage}</code>
 		</div>
 		<div class="flex flex-wrap items-center justify-center gap-4">
 			<Button className="group mt-10">

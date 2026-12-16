@@ -14,7 +14,7 @@ export type Author = {
 	name: string;
 	url: string;
 };
-type TRobots = { index: boolean, follow: boolean }
+type TRobots = { index: boolean; follow: boolean };
 export type TImage = {
 	src: string | SvgComponent;
 	alt: string;
@@ -63,7 +63,7 @@ export type TSiteData = {
 };
 
 export type TtwitterMetaData = {
-	card: 'summary_large_image' | 'summary' | 'app' | 'player'
+	card: "summary_large_image" | "summary" | "app" | "player";
 	title: string;
 	description: string;
 	image: string;

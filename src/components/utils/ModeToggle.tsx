@@ -1,17 +1,35 @@
 import * as React from "react";
 import { LaptopIcon, Moon, Sun } from "lucide-react";
-import {
-	Tooltip,
-	TooltipContent,
-	TooltipProvider,
-	TooltipTrigger,
-} from "@/components/ui/tooltip";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
 
 const buttonClassName =
 	"relative z-10 flex flex-col items-center justify-between p-2 hover:text-accent-foreground cursor-pointer transition-colors";
+
+type Theme = "light" | "dark" | "system";
+
+const themeListeners = new Set<() => void>();
+
+const getStoredTheme = (): Theme => {
+	const stored = localStorage.getItem("theme");
+	return stored === "light" || stored === "dark" ? stored : "system";
+};
+
+const subscribeTheme = (callback: () => void) => {
+	themeListeners.add(callback);
+	return () => {
+		themeListeners.delete(callback);
+	};
+};
+
+const setThemeState = (nextTheme: Theme) => {
+	localStorage.setItem("theme", nextTheme);
+	for (const listener of themeListeners) {
+		listener();
+	}
+};
 
 export function ModeToggle({
 	className,
@@ -20,27 +38,14 @@ export function ModeToggle({
 	className?: string;
 	iconClassName?: string;
 }) {
-	const [theme, setThemeState] = React.useState<"light" | "dark" | "system">(
-		"system",
-	);
-
-	React.useEffect(() => {
-		const storedTheme = localStorage.getItem("theme");
-		if (storedTheme === "light" || storedTheme === "dark") {
-			setThemeState(storedTheme);
-		} else {
-			setThemeState("system");
-		}
-	}, []);
+	const theme = React.useSyncExternalStore(subscribeTheme, getStoredTheme, () => "system" as const);
 
 	React.useEffect(() => {
 		const isDark =
 			theme === "dark" ||
-			(theme === "system" &&
-				window.matchMedia("(prefers-color-scheme: dark)").matches);
+			(theme === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
 		document.documentElement.classList[isDark ? "add" : "remove"]("dark");
 		document.documentElement.style.colorScheme = isDark ? "dark" : "light";
-		localStorage.setItem("theme", theme);
 	}, [theme]);
 
 	// Calculate position for sliding background
@@ -95,17 +100,8 @@ export function ModeToggle({
 
 				<Tooltip>
 					<TooltipTrigger asChild>
-						<Label
-							htmlFor="dark"
-							className={buttonClassName}
-							onClick={() => setThemeState("dark")}
-						>
-							<RadioGroupItem
-								value="dark"
-								id="dark"
-								className="sr-only"
-								aria-label="dark theme"
-							/>
+						<Label htmlFor="dark" className={buttonClassName} onClick={() => setThemeState("dark")}>
+							<RadioGroupItem value="dark" id="dark" className="sr-only" aria-label="dark theme" />
 							<Moon className={cn("size-4", iconClassName)} />
 						</Label>
 					</TooltipTrigger>

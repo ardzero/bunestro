@@ -2,11 +2,7 @@
 import type { MetadataProps } from "@/types";
 import { removeDuplicates } from "@/lib/utils";
 interface Props extends MetadataProps {}
-import {
-	siteData,
-	twitterMetaData as twMetaData,
-	icons,
-} from "@/lib/data/siteData";
+import { siteData, twitterMetaData as twMetaData, icons } from "@/lib/data/siteData";
 const {
 	url: providedUrl,
 	title,
@@ -23,20 +19,15 @@ const {
 const url = providedUrl ?? Astro.url;
 const resolvedIcons = metadataIcons ?? icons;
 
-let siteTitle = title
-	? `${title}${titleSuffix ? ` - ${siteData.name}` : ""}`
-	: siteData.name;
+let siteTitle = title ? `${title}${titleSuffix ? ` - ${siteData.name}` : ""}` : siteData.name;
 
 // combines keywords from the page with the site keywords
-let siteKeywords = keywords
-	? removeDuplicates(keywords, siteData.keywords)
-	: siteData.keywords;
+let siteKeywords = keywords ? removeDuplicates(keywords, siteData.keywords) : siteData.keywords;
 
 // Convert robots object to string for meta tag content
-let robotsString = [
-	robots.index ? "index" : "noindex",
-	robots.follow ? "follow" : "nofollow",
-].join(", ");
+let robotsString = [robots.index ? "index" : "noindex", robots.follow ? "follow" : "nofollow"].join(
+	", ",
+);
 ---
 
 <meta
@@ -85,10 +76,7 @@ let robotsString = [
 <meta name="twitter:site" content={`@${siteData.publisher}`} />
 <meta name="twitter:creator" content={author?.name || twMetaData.creator} />
 <meta name="twitter:title" content={title || twMetaData.title} />
-<meta
-	name="twitter:description"
-	content={description || twMetaData.description}
-/>
+<meta name="twitter:description" content={description || twMetaData.description} />
 <meta name="twitter:image" content={ogImage?.src || twMetaData.image} />
 <meta name="twitter:image:alt" content={ogImage?.alt || twMetaData.title} />
 <meta name="twitter:domain" content={url} />
@@ -99,12 +87,7 @@ let robotsString = [
 	<link rel="icon" href={icon.url} type={icon.type} sizes={icon.sizes} />
 ))}
 {resolvedIcons.apple.map((icon) => (
-	<link
-		rel="apple-touch-icon"
-		href={icon.url}
-		type={icon.type}
-		sizes={icon.sizes}
-	/>
+	<link rel="apple-touch-icon" href={icon.url} type={icon.type} sizes={icon.sizes} />
 ))}
 
 <link rel="sitemap" href="/sitemap-index.xml" />

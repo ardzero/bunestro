@@ -18,15 +18,7 @@ export const siteData: TSiteData = {
 		name: "Ard Astroid",
 		url: "https://github.com/ardzero/",
 	},
-	keywords: [
-		"Astro.build",
-		"React",
-		"Tailwind CSS",
-		"Bun",
-		"Shadcn UI",
-		"TypeScript",
-		"Zod",
-	],
+	keywords: ["Astro.build", "React", "Tailwind CSS", "Bun", "Shadcn UI", "TypeScript", "Zod"],
 
 	robotsDefault: { index: true, follow: false }, // { index: false, follow: false }
 };
@@ -51,4 +43,3 @@ export const twitterMetaData: TtwitterMetaData = {
 	image: siteData.ogImage.src,
 	creator: "@ardastroid", //twitter username of author
 };
-

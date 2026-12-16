@@ -1,44 +1,44 @@
 {
 	"name": "@ardly/bunestro",
-	"description": "CLI tool to create Astro project using Bunestro template (wrapper for create-bunestro)",
-	"author": "Ard Astroid <ardastroid@gmail.com>",
 	"version": "2.1.3",
+	"description": "CLI tool to create Astro project using Bunestro template (wrapper for create-bunestro)",
+	"keywords": [
+		"astro",
+		"boilerplate",
+		"bun",
+		"cli",
+		"create-app",
+		"react",
+		"shadcn-ui",
+		"starter",
+		"tailwindcss",
+		"template",
+		"typescript"
+	],
+	"homepage": "https://bunestro.ardastroid.com",
+	"bugs": {
+		"url": "https://github.com/ardzero/bunestro/issues"
+	},
 	"license": "MIT",
+	"author": "Ard Astroid <ardastroid@gmail.com>",
 	"repository": {
 		"type": "git",
 		"url": "git+https://github.com/ardzero/bunestro.git",
 		"directory": "packages/bunestro-wrapper"
 	},
-	"homepage": "https://bunestro.ardastroid.com",
-	"bugs": {
-		"url": "https://github.com/ardzero/bunestro/issues"
-	},
 	"bin": {
 		"bunestro": "wrapper.js"
 	},
-	"type": "module",
 	"files": [
 		"wrapper.js",
 		"README.md"
 	],
+	"type": "module",
 	"main": "./wrapper.js",
-	"engines": {
-		"node": ">=20.0.0"
-	},
-	"keywords": [
-		"astro",
-		"react",
-		"typescript",
-		"tailwindcss",
-		"shadcn-ui",
-		"bun",
-		"template",
-		"starter",
-		"cli",
-		"create-app",
-		"boilerplate"
-	],
 	"dependencies": {
 		"create-bunestro": "^1.1.3"
+	},
+	"engines": {
+		"node": ">=20.0.0"
 	}
 }

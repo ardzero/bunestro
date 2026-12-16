@@ -13,10 +13,7 @@ const { className, ...props }: Props = Astro.props;
 ---
 
 <div
-	class={cn(
-		"container mt-10 flex flex-col items-center justify-center gap-4",
-		className
-	)}
+	class={cn("container mt-10 flex flex-col items-center justify-center gap-4", className)}
 	{...props}
 >
 	<Img
@@ -28,20 +25,11 @@ const { className, ...props }: Props = Astro.props;
 		useAstroImage={true}
 		transition:name="wobble"
 	/>
-	<Button
-		href="/test"
-		className="mb-10 w-full max-w-[350px]"
-		variant={"secondary"}>Test Page</Button
-	>
+	<Button href="/test" className="mb-10 w-full max-w-[350px]" variant={"secondary"}>Test Page</Button>
 	<Term client:load />
 	<!-- <h1 class="text-[clamp(1rem,0.774rem+1.935vw,3rem)]">Hello World</h1> -->
 	<div class="fixed right-4 bottom-4">
-		<Button
-			variant={"secondary"}
-			href="https://github.com/ardzero/bunestro"
-			target="_blank"
-		>
-			<Icons.github /> GitHub</Button
-		>
+		<Button variant={"secondary"} href="https://github.com/ardzero/bunestro" target="_blank">
+			<Icons.github /> GitHub</Button>
 	</div>
 </div>

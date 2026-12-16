@@ -110,10 +110,7 @@ const renderPng = async (svg: Buffer, size: number): Promise<Uint8Array> => {
 	);
 };
 
-const renderMaskablePng = async (
-	svg: Buffer,
-	size: number,
-): Promise<Uint8Array> => {
+const renderMaskablePng = async (svg: Buffer, size: number): Promise<Uint8Array> => {
 	const inner = Math.round(size * MASKABLE_SAFE_RATIO);
 	const offset = Math.round((size - inner) / 2);
 	const mark = await renderPng(svg, inner);

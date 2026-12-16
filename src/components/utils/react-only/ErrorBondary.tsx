@@ -1,19 +1,12 @@
 // only use this if a react component might throw an error in production
 // just wrap the component in the ErrorBoundary component
-import {
-	Component,
-	type ErrorInfo,
-	type ReactNode,
-	type ComponentType,
-} from "react";
+import { Component, type ErrorInfo, type ReactNode, type ComponentType } from "react";
 import { Button } from "@/components/ui/button";
 import { RotateCcw } from "lucide-react";
 
 interface Props {
 	children: ReactNode;
-	fallback?:
-		| ReactNode
-		| ((props: { error: Error | undefined; reset: () => void }) => ReactNode);
+	fallback?: ReactNode | ((props: { error: Error | undefined; reset: () => void }) => ReactNode);
 }
 
 interface State {
@@ -43,9 +36,7 @@ export class ErrorBoundary extends Component<Props, State> {
 			// You can customize this default fallback UI
 			const defaultFallback = (
 				<div className="rounded-lg border border-destructive/50 bg-destructive/10 p-4">
-					<h2 className="text-lg font-semibold text-destructive">
-						Something went wrong
-					</h2>
+					<h2 className="text-lg font-semibold text-destructive">Something went wrong</h2>
 					<p className="mt-1 text-sm text-muted-foreground">
 						{this.state.error?.message || "An unexpected error occurred"}
 					</p>
