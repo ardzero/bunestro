@@ -37,7 +37,7 @@
 	"main": "./dist/cli.js",
 	"scripts": {
 		"build": "bun build cli.ts --outdir dist --target node --minify --sourcemap=external",
-		"typecheck": "tsc --noEmit",
+		"typecheck": "bun check",
 		"prepublishOnly": "bun run build"
 	},
 	"devDependencies": {
@@ -47,7 +47,6 @@
 		"@types/yargs": "^17.0.35",
 		"execa": "^10.2.1",
 		"picocolors": "^1.1.1",
-		"typescript": "^7.0.2",
 		"yargs": "^18.2.1"
 	},
 	"engines": {

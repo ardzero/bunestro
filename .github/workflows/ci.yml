@@ -34,8 +34,8 @@ jobs:
       - name: Install site dependencies
         run: bun install --frozen-lockfile
 
-      - name: Format and lint check
-        run: bun run check
+      - name: Format, lint, and typecheck
+        run: bun run verify
 
       - name: Build site
         run: bun run build

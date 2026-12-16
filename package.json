@@ -14,7 +14,8 @@
 		"format:check": "oxfmt --check .",
 		"lint": "oxlint .",
 		"lint:fix": "oxlint --fix .",
-		"check": "bun run format:check && bun run lint",
+		"typecheck": "bun check",
+		"verify": "bun run format:check && bun run lint && bun run typecheck",
 		"generate:icons": "bun scripts/generate-icons.ts"
 	},
 	"dependencies": {
