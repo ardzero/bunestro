@@ -114,7 +114,7 @@ The template comes with:
 - **Theme support** (dark/light mode)
 - **Custom utilities** - QR code gen, string shortener, image optimization, etc.
 - **SEO optimized** with meta components
-- **Prettier** configured with Tailwind plugin
+- **Oxfmt** + **Oxlint** configured with Tailwind class sorting
 
 For full template documentation, visit: [bunestro.ardastroid.com](https://bunestro.ardastroid.com/)
 

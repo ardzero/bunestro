@@ -15,8 +15,8 @@ const PATHS_TO_REMOVE: string[] = [
 	"src/assets/svg/Logo.svg",
 	"src/pages/test.astro",
 	"packages",
-	".github/workflows",
-	".github/scripts/vercel-ignore.sh",
+	".github",
+	"renovate.json5",
 ];
 // Whether to rename the package.json name to the project name.
 const RENAME_PACKAGE_NAME = true;
@@ -395,7 +395,7 @@ async function main(): Promise<void> {
 				try {
 					const packageJson = JSON.parse(readFileSync(packageJsonPath, "utf-8"));
 					packageJson.name = slugifyPackageName(nameForPackage);
-					writeFileSync(packageJsonPath, JSON.stringify(packageJson, null, 2) + "\n");
+					writeFileSync(packageJsonPath, JSON.stringify(packageJson, null, "\t") + "\n");
 				} catch {
 					// ignore
 				}
