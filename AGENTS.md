@@ -12,6 +12,10 @@ We focus on keeping things simple and standardized, so most codebases built with
 
 We enforce best practices and performant ways of doing things through code and structure conventions, linting rules, etc., so it's harder to fall into common pitfalls when working on an Astro project.
 
+### 3. Vercel free-tier friendly by default
+
+Projects scaffolded with this template are usually deployed on a Vercel Hobby (free) account shared by multiple projects. Design template defaults, components, and tooling to minimize Vercel resource usage (function invocations, runtime image optimization, fast data transfer, etc) while maintaining a good UX and DX. Prefer static pre-rendering, build-time image optimization, and lightweight assets over runtime server work.
+
 ## A note from Ard
 
 I like ambitious ideas, simple systems, and software that feels obvious. Do not preserve complexity just because it already exists. Do not introduce machinery because it looks architecturally impressive. Understand the real constraint, then fight for the smallest model that makes the correct behavior unsurprising.
