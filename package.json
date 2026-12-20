@@ -16,6 +16,7 @@
 		"lint:fix": "oxlint --fix .",
 		"typecheck": "astro sync && bun check",
 		"verify": "bun run format:check && bun run lint && bun run typecheck",
+		"check:unused": "knip",
 		"generate:icons": "bun scripts/generate-icons.ts"
 	},
 	"dependencies": {
@@ -41,6 +42,7 @@
 	"devDependencies": {
 		"@types/bun": "^1.4.5",
 		"baseline-browser-mapping": "^2.11.44",
+		"knip": "^6.57.0",
 		"oxfmt": "^0.83.0",
 		"oxlint": "^1.98.0",
 		"sharp": "^0.35.6",

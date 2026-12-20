@@ -127,6 +127,18 @@ function applyProjectReadme(projectRoot: string, nameForPackage: string): void {
 	rmSync(projectReadmePath, { force: true });
 }
 
+function applyProjectAgents(projectRoot: string, nameForPackage: string): void {
+	const projectAgentsPath = resolve(projectRoot, "project_agents.md");
+	const agentsPath = resolve(projectRoot, "AGENTS.md");
+	if (!existsSync(projectAgentsPath)) return;
+	const content = readFileSync(projectAgentsPath, "utf-8").replace(
+		/\?\{project-name\}/g,
+		nameForPackage,
+	);
+	writeFileSync(agentsPath, content);
+	rmSync(projectAgentsPath, { force: true });
+}
+
 function replaceReadmeRepoPlaceholder(
 	projectRoot: string,
 	nameForPackage: string,
@@ -401,6 +413,7 @@ async function main(): Promise<void> {
 		}
 
 		applyProjectReadme(projectRoot, nameForPackage);
+		applyProjectAgents(projectRoot, nameForPackage);
 
 		if (RENAME_PACKAGE_NAME) {
 			const packageJsonPath = resolve(projectRoot, "package.json");

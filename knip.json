@@ -1,0 +1,5 @@
+{
+	"$schema": "./node_modules/knip/schema.json",
+	"ignore": ["packages/**"],
+	"ignoreDependencies": ["@astrojs/check"]
+}
