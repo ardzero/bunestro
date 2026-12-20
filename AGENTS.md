@@ -49,13 +49,13 @@ The rest of this document is meant to help you navigate the codebase and make ch
 ## Taste
 
 - Use `bun` as the package manager and `bun check` for typechecking.
-- Inferred types over redundant annotations. `any` is the enemy.
+- Inferred types over redundant annotations. `any` is the enemy (`typescript/no-explicit-any` enforces this).
 - Follow the DRY principle (Don't Repeat Yourself).
 - Use early returns to keep control flow flat.
 - Use descriptive variable and function/const names.
 - Prefer `const` arrow functions (`const toggle = () =>`) and name event handlers with a `handle` prefix (`handleClick`, `handleKeyDown`).
 - Style with Tailwind classes. Custom `.astro` components should accept a `className?: string` prop (matching React) and merge it onto the element with `class={cn("...", className)}`.
-- Only use `useEffect` in React when syncing with an external system. Derive state during render, act in handlers, or use `useSyncExternalStore`.
+- Use `useEffect` in React only to sync with an external system (DOM, subscriptions, `window` events). Derive state in render, act in handlers, or use `useSyncExternalStore`, and justify any lint exception with `// oxlint-disable-next-line <rule> -- <why>` (`react/set-state-in-effect` and `react/no-deriving-state-in-effects` enforce this).
 - When using Motion, import from `"motion/react"`.
 - Build accessibility in by default (`aria-label`, keyboard handlers, focusable controls where not already handled by the headless ui).
 - Skip comments that restate the code. Write a short comment only for a constraint, quirk, or non-obvious invariant.

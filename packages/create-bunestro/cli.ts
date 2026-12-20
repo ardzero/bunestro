@@ -21,6 +21,18 @@ const PATHS_TO_REMOVE: string[] = [
 // Whether to rename the package.json name to the project name.
 const RENAME_PACKAGE_NAME = true;
 
+const getErrorMessage = (error: unknown): string => {
+	if (error instanceof Error) return error.message;
+	return String(error);
+};
+
+const getErrorProp = (error: unknown, key: string): unknown => {
+	if (typeof error === "object" && error !== null && key in error) {
+		return (error as Record<string, unknown>)[key];
+	}
+	return undefined;
+};
+
 // Get package version
 function getVersion(): string {
 	try {
@@ -306,26 +318,27 @@ async function main(): Promise<void> {
 	try {
 		await execa("git", ["clone", "--depth", "1", REPO_URL, tempDir]);
 		s.stop("Template cloned");
-	} catch (error: any) {
+	} catch (error) {
 		s.stop("Failed to clone template");
+		const message = getErrorMessage(error);
 
 		// Provide helpful error messages based on error type
 		if (
-			error.message.includes("Could not resolve host") ||
-			error.message.includes("unable to access") ||
-			error.message.includes("Failed to connect")
+			message.includes("Could not resolve host") ||
+			message.includes("unable to access") ||
+			message.includes("Failed to connect")
 		) {
 			p.log.error("Network error: Unable to reach GitHub");
 			p.log.info("Please check your internet connection and try again.");
-		} else if (error.message.includes("Repository not found")) {
+		} else if (message.includes("Repository not found")) {
 			p.log.error("Repository not found");
 			p.log.info(`The template repository at ${REPO_URL} could not be found.`);
-		} else if (error.message.includes("already exists")) {
+		} else if (message.includes("already exists")) {
 			p.log.error(`Directory "${tempDir}" already exists`);
 			p.log.info("Please choose a different project name or remove the existing directory.");
 		} else {
 			p.log.error("Error details:");
-			p.log.info(error.message);
+			p.log.info(message);
 		}
 
 		process.exit(1);
@@ -441,13 +454,14 @@ async function main(): Promise<void> {
 				stdio: "pipe",
 			});
 			s.stop("Dependencies installed");
-		} catch (error: any) {
+		} catch (error) {
 			s.stop("Failed to install dependencies");
+			const message = getErrorMessage(error);
 
 			if (
-				error.message.includes("ENOTFOUND") ||
-				error.message.includes("network") ||
-				error.message.includes("timeout")
+				message.includes("ENOTFOUND") ||
+				message.includes("network") ||
+				message.includes("timeout")
 			) {
 				p.log.error("Network error during installation");
 				p.log.info("You can install dependencies later by running:");
@@ -456,12 +470,12 @@ async function main(): Promise<void> {
 				} else {
 					p.log.info(`  ${packageManager} install`);
 				}
-			} else if (error.message.includes("EACCES") || error.message.includes("permission denied")) {
+			} else if (message.includes("EACCES") || message.includes("permission denied")) {
 				p.log.error("Permission error");
 				p.log.info("Try running the command with appropriate permissions.");
 			} else {
 				p.log.error("Installation error:");
-				p.log.info(error.message);
+				p.log.info(message);
 				p.log.info("You can try installing manually:");
 				if (!useCurrentDir) {
 					p.log.info(`  cd ${projectName} && ${packageManager} install`);
@@ -514,12 +528,13 @@ async function main(): Promise<void> {
 			await execa("git", ["commit", "-m", "Initial commit"], { cwd: gitCwd });
 			s.stop("Git repository initialized");
 			gitInitialized = true;
-		} catch (error: any) {
+		} catch (error) {
 			s.stop("Git initialization skipped");
+			const message = getErrorMessage(error);
 
-			if (error.message.includes("not found") || error.message.includes("command not found")) {
+			if (message.includes("not found") || message.includes("command not found")) {
 				p.log.warn("Git is not installed or not in PATH.");
-			} else if (error.message.includes("user.name") || error.message.includes("user.email")) {
+			} else if (message.includes("user.name") || message.includes("user.email")) {
 				p.log.warn("Git user configuration is missing.");
 				p.log.info('Run: git config --global user.name "Your Name"');
 				p.log.info('     git config --global user.email "you@example.com"');
@@ -593,25 +608,26 @@ async function main(): Promise<void> {
 							p.log.info("You can push later with: git push (auto-tracking enabled)");
 						}
 						replaceReadmeRepoPlaceholder(projectRoot, nameForPackage, remoteUrl);
-					} catch (error: any) {
+					} catch (error) {
 						s.stop(shouldPush ? "Failed to connect and push" : "Failed to add remote");
+						const message = getErrorMessage(error);
 
 						if (
-							error.message.includes("Permission denied") ||
-							error.message.includes("authentication failed")
+							message.includes("Permission denied") ||
+							message.includes("authentication failed")
 						) {
 							p.log.error("Authentication failed");
 							p.log.info("Make sure you have the correct permissions and authentication set up.");
-						} else if (error.message.includes("Repository not found")) {
+						} else if (message.includes("Repository not found")) {
 							p.log.error("Repository not found");
 							p.log.info("Make sure the repository exists and the URL is correct.");
-						} else if (error.message.includes("already exists")) {
+						} else if (message.includes("already exists")) {
 							p.log.error("Remote 'origin' already exists");
 							p.log.info("You can manually set the remote with:");
 							p.log.info(`  git remote set-url origin ${remoteUrl}`);
 						} else {
 							p.log.error("Error:");
-							p.log.info(error.message);
+							p.log.info(message);
 							p.log.info("\nYou can manually connect later with:");
 							p.log.info(`  git remote add origin ${remoteUrl}`);
 							p.log.info("  git config push.autoSetupRemote true");
@@ -665,8 +681,8 @@ async function main(): Promise<void> {
 				cwd: useCurrentDir ? process.cwd() : resolve(process.cwd(), projectName),
 			});
 			p.log.success(`Opened in ${editorName}`);
-		} catch (error: any) {
-			const isMissingCli = error?.code === "ENOENT";
+		} catch (error) {
+			const isMissingCli = getErrorProp(error, "code") === "ENOENT";
 
 			if (isMissingCli) {
 				p.log.warn(
@@ -674,7 +690,7 @@ async function main(): Promise<void> {
 				);
 				p.log.info(getInstallHint());
 			} else {
-				const reason = String(error?.shortMessage ?? error?.message ?? error).trim();
+				const reason = String(getErrorProp(error, "shortMessage") ?? getErrorMessage(error)).trim();
 				p.log.warn(`Could not open ${editorName}: \`${editorCommandLine}\` failed.`);
 				p.log.info(`Reason: ${reason}`);
 			}
@@ -703,7 +719,7 @@ async function main(): Promise<void> {
 
 function detectPackageManager(): PackageManager {
 	// Check if Bun is available and being used
-	if (typeof (globalThis as any).Bun !== "undefined") return "bun";
+	if ("Bun" in globalThis) return "bun";
 	if (process.env.npm_execpath?.includes("bun")) return "bun";
 	if (process.argv[1]?.includes("bunx")) return "bun";
 
@@ -714,14 +730,14 @@ function detectPackageManager(): PackageManager {
 	return "npm";
 }
 
-main().catch((error: any) => {
-	if (error.isCanceled) {
+main().catch((error: unknown) => {
+	if (getErrorProp(error, "isCanceled")) {
 		p.cancel("Operation cancelled by user");
 		process.exit(0);
 	}
 
 	p.log.error("An unexpected error occurred:");
-	p.log.info(error.message || error);
+	p.log.info(getErrorMessage(error));
 	p.log.info("\nIf this issue persists, please report it at:");
 	p.log.info("https://github.com/ardzero/bunestro/issues");
 	process.exit(1);

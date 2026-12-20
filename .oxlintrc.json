@@ -6,6 +6,8 @@
 		"correctness": "error"
 	},
 	"rules": {
-		"react/react-in-jsx-scope": "off"
+		"react/react-in-jsx-scope": "off",
+		"react/no-deriving-state-in-effects": "error",
+		"typescript/no-explicit-any": "error"
 	}
 }

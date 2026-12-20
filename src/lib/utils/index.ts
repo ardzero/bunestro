@@ -61,22 +61,23 @@ export function isEmailValid(email: string): boolean {
 	return regex.test(email);
 }
 
-export function nullChecker(string: any, optinalPassedString?: string) {
+export function nullChecker<T>(value: T, optinalPassedString?: string) {
 	if (
-		string === undefined ||
-		string === null ||
-		string === "" ||
-		string === " " ||
-		string === false
+		value === undefined ||
+		value === null ||
+		(typeof value === "string" && (value === "" || value === " ")) ||
+		(typeof value === "boolean" && !value)
 	) {
 		if (
 			optinalPassedString === undefined ||
-			optinalPassedString == null ||
-			optinalPassedString == ""
+			optinalPassedString === null ||
+			optinalPassedString === ""
 		) {
 			return null;
-		} else return optinalPassedString;
-	} else return string;
+		}
+		return optinalPassedString;
+	}
+	return value;
 }
 
 // contaverts text to normal case

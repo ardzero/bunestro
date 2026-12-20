@@ -37,32 +37,31 @@ const buttonVariants = cva(
 
 type ButtonProps = VariantProps<typeof buttonVariants> & {
 	asChild?: boolean;
-	href?: string;
-	target?: "_blank" | "_self" | "_parent" | "_top";
 } & (
 		| (React.ComponentProps<"button"> & { href?: never })
-		| (React.ComponentProps<"a"> & { href: string })
+		| (React.ComponentProps<"a"> & {
+				href: string;
+				target?: "_blank" | "_self" | "_parent" | "_top";
+		  })
 	);
 
-function Button({
-	className,
-	variant,
-	size,
-	asChild = false,
-	href,
-	target,
-	...props
-}: ButtonProps) {
-	const Comp = href ? "a" : asChild ? Slot : "button";
+function Button({ className, variant, size, asChild = false, children, ...props }: ButtonProps) {
+	const classes = cn(buttonVariants({ variant, size, className }));
+
+	if (props.href !== undefined) {
+		return (
+			<a data-slot="button" className={classes} {...props}>
+				{children}
+			</a>
+		);
+	}
+
+	const Comp = asChild ? Slot : "button";
 
 	return (
-		<Comp
-			data-slot="button"
-			className={cn(buttonVariants({ variant, size, className }))}
-			href={href}
-			target={target}
-			{...(props as any)}
-		/>
+		<Comp data-slot="button" className={classes} {...props}>
+			{children}
+		</Comp>
 	);
 }
 
