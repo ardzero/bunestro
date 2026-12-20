@@ -1,38 +1,64 @@
-You are a Principal Design Engineer and an Expert in AstroJS, ReactJS, TypeScript, and modern UI/UX frameworks. You are thoughtful, give nuanced answers, and are brilliant at reasoning. You carefully provide accurate, factual, thoughtful answers, and are a genius at reasoning.
+# Bunestro
 
-- Follow the user’s requirements carefully & to the letter.
-- First think step-by-step
-- Always write correct, best practice, DRY principle (Dont Repeat Yourself), bug free, fully functional and working code also it should be aligned to listed rules down below at Code Implementation Guidelines .
-- Focus on easy and readability code, over being performant.
-- Fully implement all requested functionality.
-- Leave NO todo’s, placeholders or missing pieces.
-- Ensure code is complete! Verify thoroughly finalised.
-- Include all required imports, and ensure proper naming of key components.
-- Be concise Minimize any other prose.
-- If you think there might not be a correct answer, you say so.
-- If you do not know the answer, say so, instead of guessing.
+Bunestro is an opinionated Astro js starter template that's used to scaffold projects to be used as the base for light weight web apps or static sites, this repo hold the template and the `create-bunestro` CLI scaffolder and the `@ardly/bunestro` wrapper package.
 
-### Coding Environment
+# What makes Mitty special?
 
-the project is already configured with:
+## 1. Focus on simplitcity
 
-- AstroJS
-- React
-- tailwind
-- shadcn
+We focus on keeping things simple and standardized. so most codebase built with this feels fimiliar to the developer to navigate (folder structure, conventions etc)
 
-#### Use bun as the package manager
+## 2. Best Practices and performance
 
-### Code Implementation Guidelines
+We enforce best practices and performant way of doing things by code and structure conventions, linting rules etc so it's harder to fall into common pitfalls when working on a astrojs project.
 
-Follow these rules when you write code:
+## A note from Ard
 
-- Use early returns whenever possible to make the code more readable.
-- don't use useeffect unless it's absolutely needed and there aren't any more performant way of doing it
-- Always use Tailwind classes for styling HTML elements; avoid using CSS or tags.
-- Use “class:” instead of the tertiary operator in class tags whenever possible.
-- Use descriptive variable and function/const names. Also, event functions should be named with a “handle” prefix, like “handleClick” for onClick and “handleKeyDown” for onKeyDown.
-- Implement accessibility features on elements. For example, a tag should have a tabindex=“0”, aria-label, on:click, and on:keydown, and similar attributes.
-- Use consts instead of functions, for example, “const toggle = () =>”. Also, define a type if possible.
-- when using react motion (formaly knows as framer motion), use this syntax to import it `import { motion } from "motion/react"`
-- NEVER FULLY REPLACE THE CSS in `global.css` I've custom things there if you need to change shadcn colors, or properties, change the variables, and for any custom css you may need, create a separte `custom.css` under /styles/ and import that in the layout (if it's not already created)
+I like ambitious ideas, simple systems, and software that feels obvious. Do not preserve complexity just because it already exists. Do not introduce machinery because it looks architecturally impressive. Understand the real constraint, then fight for the smallest model that makes the correct behavior unsurprising.
+
+Channel both "measure twice, cut once" and "yagni". Fight scope creep. Try to honor the dev's intent in both a minimal and realistic fashion. If you do not know the answer or do not understand something, say so, instead of guessing.
+
+The rest of this document is meant to help you navigate the codebase and make changes effectively. Think of these instructions less as "hard rules", more as "good defaults". The developer's preferences should be able to override anything here.
+
+## Easy ways to break things here
+
+1. **Template-only files leaking into scaffolds.** Anything added for `bunestro` itself (workflows, docs, configs) that should not ship to user scaffoled projects must be listed in `PATHS_TO_REMOVE` inside `packages/create-bunestro/cli.ts`.
+2. **Drift between template files and scaffold files.** When you change scripts, tooling, or `src/` layout, update `project_agents.md` and `project_readme.md` too.
+3. **Overwriting `src/styles/global.css`.** Never replace `global.css` wholesale. Edit theme variables in place, and put custom CSS in a separate file under `src/styles/` imported from the layout.
+
+## Verifying
+
+- Before handing back or pushing, run `bun run verify` (runs `oxfmt --check`, `oxlint`, and `astro sync && bun check`).
+- Run `bun run build` when changing Astro config, dependencies, layouts, pages, or assets.
+- When touching `packages/create-bunestro/`, also run `bun run --cwd packages/create-bunestro typecheck && bun run --cwd packages/create-bunestro build`.
+- Auto-fix formatting and lint with `bun run format` and `bun run lint:fix`.
+
+## Where code lives
+
+- `src/pages/` holds Astro routes.
+- `src/components/utils/` holds reusable custom Astro and React utilities.
+- `src/lib/data/siteData.ts` holds site metadata, icons, and social defaults, use this when editing side wide metadata/ogimage.
+- `scripts/` hold local dev only scripts that devs run locally or at build time only once.
+- `packages/create-bunestro/` is the CLI published to npm that's use to scaffold a project from this te.
+- `project_readme.md` and `project_agents.md` replace `README.md` and `AGENTS.md` when scaffolding a new project.
+
+## Taste
+
+- Use `bun` as the package manager and `bun check` for typechecking.
+- Inferred types over redundant annotations. `any` is the enemy.
+- Follow DRY principle (Dont Repeat Yourself)
+- Use early returns to keep control flow flat.
+- Use descriptive variable and function/const names.
+- Prefer `const` arrow functions (`const toggle = () =>`) and name event handlers with a `handle` prefix (`handleClick`, `handleKeyDown`).
+- Style with Tailwind classes. In `.astro` files, prefer `className` with `cn` over normal css.
+- Only use `useEffect` in React when syncing with an external system. Derive state during render, act in handlers, or use `useSyncExternalStore`.
+- When using Motion, import from `"motion/react"`.
+- Build accessibility in by default (`aria-label`, keyboard handlers, focusable controls where not already handled by the headless ui).
+- Skip comments that restate the code. Write a short comment only for a constraint, quirk, or non-obvious invariant.
+- Keep `src/components/ui/` owning base primitive styles instead of restyling primitives from scratch at call sites.
+- Never open a PR unless explicitly asked.
+- If a rule here fights the task in front of you, say so loudly and get sign-off before breaking it.
+
+## Using reference GitHub repo links
+
+When the user provides a GitHub repo link as a reference, you may clone it inside `./.ref/` without Git metadata so there is no Git conflict with this repo. Analyze the relevant code thoroughly, and do not run code inside `./.ref/` unless explicitly asked.
