@@ -1,16 +1,16 @@
 # Bunestro
 
-Bunestro is an opinionated Astro js starter template that's used to scaffold projects to be used as the base for light weight web apps or static sites, this repo hold the template and the `create-bunestro` CLI scaffolder and the `@ardly/bunestro` wrapper package.
+Bunestro is an opinionated Astro.js starter template that's used to scaffold projects as the base for lightweight web apps or static sites. This repo holds the template, the `create-bunestro` CLI scaffolder, and the `@ardly/bunestro` wrapper package.
 
-# What makes Mitty special?
+## What makes it special?
 
-## 1. Focus on simplitcity
+### 1. Focus on simplicity
 
-We focus on keeping things simple and standardized. so most codebase built with this feels fimiliar to the developer to navigate (folder structure, conventions etc)
+We focus on keeping things simple and standardized, so most codebases built with this feel familiar to the developer to navigate (folder structure, conventions, etc.).
 
-## 2. Best Practices and performance
+### 2. Best practices and performance
 
-We enforce best practices and performant way of doing things by code and structure conventions, linting rules etc so it's harder to fall into common pitfalls when working on a astrojs project.
+We enforce best practices and performant ways of doing things through code and structure conventions, linting rules, etc., so it's harder to fall into common pitfalls when working on an Astro project.
 
 ## A note from Ard
 
@@ -22,7 +22,7 @@ The rest of this document is meant to help you navigate the codebase and make ch
 
 ## Easy ways to break things here
 
-1. **Template-only files leaking into scaffolds.** Anything added for `bunestro` itself (workflows, docs, configs) that should not ship to user scaffoled projects must be listed in `PATHS_TO_REMOVE` inside `packages/create-bunestro/cli.ts`.
+1. **Template-only files leaking into scaffolds.** Anything added for `bunestro` itself (workflows, docs, configs) that should not ship to user scaffolded projects must be listed in `PATHS_TO_REMOVE` inside `packages/create-bunestro/cli.ts`.
 2. **Drift between template files and scaffold files.** When you change scripts, tooling, or `src/` layout, update `project_agents.md` and `project_readme.md` too.
 3. **Overwriting `src/styles/global.css`.** Never replace `global.css` wholesale. Edit theme variables in place, and put custom CSS in a separate file under `src/styles/` imported from the layout.
 
@@ -37,20 +37,20 @@ The rest of this document is meant to help you navigate the codebase and make ch
 
 - `src/pages/` holds Astro routes.
 - `src/components/utils/` holds reusable custom Astro and React utilities.
-- `src/lib/data/siteData.ts` holds site metadata, icons, and social defaults, use this when editing side wide metadata/ogimage.
-- `scripts/` hold local dev only scripts that devs run locally or at build time only once.
-- `packages/create-bunestro/` is the CLI published to npm that's use to scaffold a project from this te.
+- `src/lib/data/siteData.ts` holds site metadata, icons, and social defaults. Use this when editing site-wide metadata/ogimage.
+- `scripts/` holds local dev-only scripts that devs run locally or at build time only once.
+- `packages/create-bunestro/` is the CLI published to npm that's used to scaffold a project from this template.
 - `project_readme.md` and `project_agents.md` replace `README.md` and `AGENTS.md` when scaffolding a new project.
 
 ## Taste
 
 - Use `bun` as the package manager and `bun check` for typechecking.
 - Inferred types over redundant annotations. `any` is the enemy.
-- Follow DRY principle (Dont Repeat Yourself)
+- Follow the DRY principle (Don't Repeat Yourself).
 - Use early returns to keep control flow flat.
 - Use descriptive variable and function/const names.
 - Prefer `const` arrow functions (`const toggle = () =>`) and name event handlers with a `handle` prefix (`handleClick`, `handleKeyDown`).
-- Style with Tailwind classes. In `.astro` files, prefer `className` with `cn` over normal css.
+- Style with Tailwind classes. Custom `.astro` components should accept a `className?: string` prop (matching React) and merge it onto the element with `class={cn("...", className)}`.
 - Only use `useEffect` in React when syncing with an external system. Derive state during render, act in handlers, or use `useSyncExternalStore`.
 - When using Motion, import from `"motion/react"`.
 - Build accessibility in by default (`aria-label`, keyboard handlers, focusable controls where not already handled by the headless ui).
