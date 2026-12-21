@@ -17,7 +17,8 @@
 		"typecheck": "astro sync && bun check",
 		"verify": "bun run format:check && bun run lint && bun run typecheck",
 		"check:unused": "knip",
-		"generate:icons": "bun scripts/generate-icons.ts"
+		"generate:icons": "bun scripts/generate-icons.ts",
+		"setup:fonts": "bun scripts/setup-fonts.ts"
 	},
 	"dependencies": {
 		"@astrojs/react": "7.1.10",
@@ -36,11 +37,14 @@
 		"tailwindcss": "^4.3.5"
 	},
 	"devDependencies": {
+		"@clack/prompts": "^1.9.0",
 		"@types/bun": "^1.4.5",
 		"baseline-browser-mapping": "^2.11.44",
+		"fontace": "^0.4.1",
 		"knip": "^6.57.0",
 		"oxfmt": "^0.83.0",
 		"oxlint": "^1.98.0",
+		"picocolors": "^1.1.1",
 		"shadcn": "^4.24.1",
 		"sharp": "^0.35.6",
 		"tailwindcss-motion": "^1.1.1",

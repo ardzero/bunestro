@@ -42,6 +42,7 @@ The rest of this document is meant to help you navigate the codebase and make ch
 - `src/pages/` holds Astro routes.
 - `src/components/utils/` holds reusable custom Astro and React utilities.
 - `src/lib/data/siteData.ts` holds site metadata, icons, and social defaults. Use this when editing site-wide metadata/ogimage.
+- `src/assets/fonts/` holds local custom font files; run `bun run setup:fonts` to auto-configure
 - `scripts/` holds local dev-only scripts that devs run locally or at build time only once.
 - `packages/create-bunestro/` is the CLI published to npm that's used to scaffold a project from this template.
 - `project_readme.md` and `project_agents.md` replace `README.md` and `AGENTS.md` when scaffolding a new project.
@@ -62,7 +63,7 @@ The rest of this document is meant to help you navigate the codebase and make ch
 - Keep `src/components/ui/` owning base primitive styles instead of restyling primitives from scratch at call sites.
 - UI components use Base UI with shadcn (or if it's a custom component, the api should still be shadcn style api).
 - Use `@solar-icons/react/bold-duotone` (Bold Duotone) for icons. Shadcn's `components.json` does not support Solar Icons natively, so swap icon imports to `@solar-icons/react/bold-duotone` when adding new shadcn components.
-- Fonts are loaded via Astro's Fonts API (`astro.config.mjs` + `<Font />` in `src/layouts/Layout.astro`). Keep the `bunestro:fonts:start` / `bunestro:fonts:end` markers intact so `create-bunestro --preset` can convert shadcn preset fonts automatically.
+- Fonts are loaded via Astro's Fonts API (`astro.config.mjs` + `<Font />` in `src/layouts/Layout.astro`). Keep the `bunestro:fonts:start` / `bunestro:fonts:end` markers intact so `create-bunestro --preset` and `bun run setup:fonts` can update font configs automatically.
 - Never open a PR unless explicitly asked.
 - If a rule here fights the task in front of you, say so loudly and get sign-off before breaking it.
 

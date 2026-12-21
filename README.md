@@ -78,13 +78,14 @@ npm run dev
 
 #### Command list
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `bun run dev`             | Starts local dev server at `localhost:4321`      |
-| `bun run build`           | Build your production site to `./dist/`          |
-| `bun run preview`         | Preview your build locally, before deploying     |
-| `bun run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `bun run astro -- --help` | Get help using the Astro CLI                     |
+| Command                   | Action                                                  |
+| :------------------------ | :------------------------------------------------------ |
+| `bun run dev`             | Starts local dev server at `localhost:4321`             |
+| `bun run build`           | Build your production site to `./dist/`                 |
+| `bun run preview`         | Preview your build locally, before deploying            |
+| `bun run setup:fonts`     | Scan `src/assets/fonts/` and configure Astro + Tailwind |
+| `bun run astro ...`       | Run CLI commands like `astro add`, `astro check`        |
+| `bun run astro -- --help` | Get help using the Astro CLI                            |
 
 > just replace `bun` with `npm` if you're using npm
 
