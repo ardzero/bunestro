@@ -3,7 +3,7 @@
 	"version": "1.0.1",
 	"private": true,
 	"description": "Bunestro - Astro v7 template with Tailwind CSS and Bun",
-	"author": "Ard Astroid <ardastroid@gmail.com>",
+	"author": "Ardzero (https://ardzero.com)",
 	"type": "module",
 	"scripts": {
 		"dev": "astro dev",
