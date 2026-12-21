@@ -15,8 +15,8 @@ export const siteData: TSiteData = {
 		dark: "#3A86FF",
 	},
 	author: {
-		name: "Ard Astroid",
-		url: "https://github.com/ardzero/",
+		name: "Ardzero",
+		url: "https://ardzero.com",
 	},
 	keywords: ["Astro.build", "React", "Tailwind CSS", "Bun", "Shadcn UI", "TypeScript", "Zod"],
 
@@ -41,5 +41,5 @@ export const twitterMetaData: TtwitterMetaData = {
 	title: siteData.name,
 	description: siteData.description,
 	image: siteData.ogImage.src,
-	creator: "@ardastroid", //twitter username of author
+	creator: "@ardzero_", //twitter username of author
 };
