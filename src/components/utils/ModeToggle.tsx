@@ -8,6 +8,9 @@ import { cn } from "@/lib/utils";
 const buttonClassName =
 	"relative z-10 flex flex-col items-center justify-between p-2 hover:text-accent-foreground cursor-pointer transition-colors";
 
+// `absolute` drops RadioGroupItem's `relative`, which otherwise overrides sr-only and pushes the icon down.
+const radioClassName = "sr-only absolute";
+
 type Theme = "light" | "dark" | "system";
 
 const themeListeners = new Set<() => void>();
@@ -82,7 +85,8 @@ export function ModeToggle({
 					className="absolute inset-y-0 w-[33.333%] bg-foreground/10 transition-transform duration-300 ease-in-out"
 					style={{ transform: `translateX(${getPosition()})` }}
 				/>
-				<Tooltip>
+				{/* disableHoverablePopup: the opening popup overlaps the icons and would steal their pointer cursor */}
+				<Tooltip disableHoverablePopup>
 					<TooltipTrigger
 						render={
 							<Label
@@ -92,7 +96,12 @@ export function ModeToggle({
 							/>
 						}
 					>
-						<RadioGroupItem value="light" id="light" className="sr-only" aria-label="light theme" />
+						<RadioGroupItem
+							value="light"
+							id="light"
+							className={radioClassName}
+							aria-label="light theme"
+						/>
 						<SunIcon className={cn("size-4", iconClassName)} />
 					</TooltipTrigger>
 					<TooltipContent side="bottom">
@@ -100,7 +109,7 @@ export function ModeToggle({
 					</TooltipContent>
 				</Tooltip>
 
-				<Tooltip>
+				<Tooltip disableHoverablePopup>
 					<TooltipTrigger
 						render={
 							<Label
@@ -110,7 +119,12 @@ export function ModeToggle({
 							/>
 						}
 					>
-						<RadioGroupItem value="dark" id="dark" className="sr-only" aria-label="dark theme" />
+						<RadioGroupItem
+							value="dark"
+							id="dark"
+							className={radioClassName}
+							aria-label="dark theme"
+						/>
 						<MoonIcon className={cn("size-4", iconClassName)} />
 					</TooltipTrigger>
 					<TooltipContent side="bottom">
@@ -118,7 +132,7 @@ export function ModeToggle({
 					</TooltipContent>
 				</Tooltip>
 
-				<Tooltip>
+				<Tooltip disableHoverablePopup>
 					<TooltipTrigger
 						render={
 							<Label
@@ -131,7 +145,7 @@ export function ModeToggle({
 						<RadioGroupItem
 							value="system"
 							id="system"
-							className="sr-only"
+							className={radioClassName}
 							aria-label="system theme"
 						/>
 						<LaptopIcon className={cn("size-4", iconClassName)} />
