@@ -1,7 +1,7 @@
 "use client";
 // a btn to take user to the top of the page
 import { useState, useEffect } from "react";
-import { MapArrowUpIcon } from "@solar-icons/react/bold-duotone";
+import { DoubleAltArrowUpIcon } from "@solar-icons/react/bold-duotone";
 import { cn } from "@/lib/utils";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 
@@ -52,7 +52,7 @@ export function ScrollToTopButton({
 						/>
 					}
 				>
-					<MapArrowUpIcon className={cn("size-4", iconClassName)} />
+					<DoubleAltArrowUpIcon className={cn("size-4", iconClassName)} />
 				</TooltipTrigger>
 				<TooltipContent className="text-[12px]">
 					<p>Go to top</p>
