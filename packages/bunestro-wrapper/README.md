@@ -54,7 +54,7 @@ bun create bunestro my-app -y --cursor
 
 | Flag                         | Description                                                |
 | :--------------------------- | :--------------------------------------------------------- |
-| `-y`                         | Skip all prompts and use defaults (install deps, init git) |
+| `-y, --yes`                  | Skip all prompts and use defaults (install deps, init git) |
 | `--install` / `--no-install` | Install or skip installing dependencies                    |
 | `--git` / `--no-git`         | Initialize or skip git repository                          |
 | `--cursor`                   | Open project in Cursor after creation                      |

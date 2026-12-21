@@ -53,7 +53,7 @@ bun create bunestro my-app -y --cursor
 
 | Flag                         | Description                                                                                                |
 | :--------------------------- | :--------------------------------------------------------------------------------------------------------- |
-| `-y`                         | Skip all prompts and use defaults (install deps, init git)                                                 |
+| `-y, --yes`                  | Skip all prompts and use defaults (install deps, init git)                                                 |
 | `--preset <id>`              | Apply a shadcn preset ID or URL (auto-converts fonts to Astro Fonts API and keeps `Button` `href` support) |
 | `--install` / `--no-install` | Install or skip installing dependencies                                                                    |
 | `--git` / `--no-git`         | Initialize or skip git repository                                                                          |

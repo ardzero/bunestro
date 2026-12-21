@@ -14,6 +14,8 @@ const REPO_LINK_PLACEHOLDER_PREFIX = "https://github.com/ardzero/";
 const PATHS_TO_REMOVE: string[] = [
 	"src/assets/svg/Logo.svg",
 	"src/pages/test.astro",
+	"src/assets/test/img2.jpg",
+	"src/assets/test/img3.jpg",
 	"packages",
 	".github",
 	"renovate.json5",
@@ -576,6 +578,7 @@ const argv = yargs(hideBin(process.argv))
 	.help(false)
 	.version(false)
 	.option("y", {
+		alias: "yes",
 		type: "boolean",
 		description: "Skip all prompts and use defaults (install deps, init git)",
 		default: false,
@@ -805,7 +808,7 @@ async function main(): Promise<void> {
 	// Install dependencies
 	let shouldInstall = argv.install;
 
-	if (argv.y) {
+	if (shouldInstall === undefined && argv.y) {
 		shouldInstall = true;
 	} else if (shouldInstall === undefined) {
 		const installResponse = await p.confirm({
@@ -859,11 +862,13 @@ async function main(): Promise<void> {
 				}
 			}
 
-			// Ask if user wants to continue anyway
-			const continueResponse = await p.confirm({
-				message: "Continue without installing dependencies?",
-				initialValue: true,
-			});
+			// Ask if user wants to continue anyway (-y continues without asking)
+			const continueResponse =
+				argv.y ||
+				(await p.confirm({
+					message: "Continue without installing dependencies?",
+					initialValue: true,
+				}));
 
 			if (p.isCancel(continueResponse) || !continueResponse) {
 				p.cancel("Operation cancelled");
@@ -950,7 +955,7 @@ async function main(): Promise<void> {
 	// Git initialization
 	let shouldInitGit = argv.git;
 
-	if (argv.y) {
+	if (shouldInitGit === undefined && argv.y) {
 		shouldInitGit = true;
 	} else if (shouldInitGit === undefined) {
 		const gitResponse = await p.confirm({
@@ -992,7 +997,7 @@ async function main(): Promise<void> {
 	}
 
 	// Connect to remote repository
-	if (gitInitialized) {
+	if (gitInitialized && !argv.y) {
 		const connectRemoteResponse = await p.confirm({
 			message: "Connect to a remote repository?",
 			initialValue: false,
