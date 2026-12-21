@@ -51,8 +51,8 @@ npm run dev
 - [Astro 7](https://astro.build/)
 - [React 19](https://react.dev/)
 - [Tailwind CSS v4](https://tailwindcss.com/)
-- [Radix UI Primitives](https://www.radix-ui.com/primitives)
-- [Shadcn](https://ui.shadcn.com/) components
+- [Base UI](https://base-ui.com/) with [shadcn/ui](https://ui.shadcn.com/) components
+- [Solar Icons](https://solar-icons.vercel.app/icons) (Bold Duotone)
 - Tailwind CSS animations using [tailwindcss-motion](https://docs.rombo.co/tailwind)
 - [Oxfmt](https://oxc.rs/docs/guide/usage/formatter.html) and [Oxlint](https://oxc.rs/docs/guide/usage/linter.html) for formatting (with Tailwind class sorting) and linting
 

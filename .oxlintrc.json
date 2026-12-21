@@ -9,5 +9,13 @@
 		"react/react-in-jsx-scope": "off",
 		"react/no-deriving-state-in-effects": "error",
 		"typescript/no-explicit-any": "error"
-	}
+	},
+	"overrides": [
+		{
+			"files": ["src/components/ui/label.tsx"],
+			"rules": {
+				"jsx-a11y/label-has-associated-control": "off"
+			}
+		}
+	]
 }

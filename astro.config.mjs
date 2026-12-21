@@ -14,42 +14,16 @@ export default defineConfig({
 	vite: {
 		plugins: [tailwindcss()],
 	},
+	// Managed via Astro's Fonts API (https://docs.astro.build/en/guides/fonts/)
 	fonts: [
+		// bunestro:fonts:start
 		{
-			provider: fontProviders.google(),
-			name: "Inter",
-			cssVariable: "--font-inter",
-			weights: [100, 200, 300, 400, 500, 600, 700, 800, 900],
+			provider: fontProviders.fontsource(),
+			name: "Figtree",
+			cssVariable: "--font-figtree",
+			weights: ["300 900"],
 			fallbacks: ["sans-serif"],
 		},
-
-		{
-			provider: fontProviders.local(),
-			name: "Satoshi",
-			cssVariable: "--font-satoshi",
-			fallbacks: ["sans-serif"],
-			options: {
-				variants: [
-					{
-						weight: "300 900",
-						style: "normal",
-						display: "swap",
-						src: [
-							"./src/assets/fonts/Satoshi-Variable.woff2",
-							"./src/assets/fonts/Satoshi-Variable.woff",
-						],
-					},
-					{
-						weight: "300 900",
-						style: "italic",
-						display: "swap",
-						src: [
-							"./src/assets/fonts/Satoshi-VariableItalic.woff2",
-							"./src/assets/fonts/Satoshi-VariableItalic.woff",
-						],
-					},
-				],
-			},
-		},
+		// bunestro:fonts:end
 	],
 });

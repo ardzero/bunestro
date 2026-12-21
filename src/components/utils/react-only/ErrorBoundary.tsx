@@ -2,7 +2,7 @@
 // just wrap the component in the ErrorBoundary component
 import { Component, type ErrorInfo, type ReactNode, type ComponentType } from "react";
 import { Button } from "@/components/ui/button";
-import { RotateCcw } from "lucide-react";
+import { RestartIcon } from "@solar-icons/react/bold-duotone";
 
 interface Props {
 	children: ReactNode;
@@ -41,7 +41,7 @@ export class ErrorBoundary extends Component<Props, State> {
 						{this.state.error?.message || "An unexpected error occurred"}
 					</p>
 					<Button variant="outline" className="mt-4" onClick={this.handleRetry}>
-						<RotateCcw className="mr-2 h-4 w-4" />
+						<RestartIcon className="mr-2 h-4 w-4" />
 						Retry
 					</Button>
 				</div>

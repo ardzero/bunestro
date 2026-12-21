@@ -1,5 +1,5 @@
 import * as React from "react";
-import { LaptopIcon, Moon, Sun } from "lucide-react";
+import { LaptopIcon, MoonIcon, SunIcon } from "@solar-icons/react/bold-duotone";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Label } from "@/components/ui/label";
@@ -48,7 +48,12 @@ export function ModeToggle({
 		document.documentElement.style.colorScheme = isDark ? "dark" : "light";
 	}, [theme]);
 
-	// Calculate position for sliding background
+	const handleValueChange = (value: unknown) => {
+		if (value === "light" || value === "dark" || value === "system") {
+			setThemeState(value);
+		}
+	};
+
 	const getPosition = () => {
 		switch (theme) {
 			case "light":
@@ -66,9 +71,9 @@ export function ModeToggle({
 		<TooltipProvider>
 			<RadioGroup
 				value={theme}
-				defaultValue="system"
+				onValueChange={handleValueChange}
 				className={cn(
-					"relative flex gap-0 overflow-hidden rounded-md bg-popover backdrop-blur-2xl",
+					"relative flex w-fit gap-0 overflow-hidden rounded-md bg-popover backdrop-blur-2xl",
 					className,
 				)}
 			>
@@ -78,20 +83,17 @@ export function ModeToggle({
 					style={{ transform: `translateX(${getPosition()})` }}
 				/>
 				<Tooltip>
-					<TooltipTrigger asChild>
-						<Label
-							htmlFor="light"
-							className={buttonClassName}
-							onClick={() => setThemeState("light")}
-						>
-							<RadioGroupItem
-								value="light"
-								id="light"
-								className="sr-only"
-								aria-label="light theme"
+					<TooltipTrigger
+						render={
+							<Label
+								htmlFor="light"
+								className={buttonClassName}
+								onClick={() => setThemeState("light")}
 							/>
-							<Sun className={cn("size-4", iconClassName)} />
-						</Label>
+						}
+					>
+						<RadioGroupItem value="light" id="light" className="sr-only" aria-label="light theme" />
+						<SunIcon className={cn("size-4", iconClassName)} />
 					</TooltipTrigger>
 					<TooltipContent side="bottom">
 						<p>Light</p>
@@ -99,11 +101,17 @@ export function ModeToggle({
 				</Tooltip>
 
 				<Tooltip>
-					<TooltipTrigger asChild>
-						<Label htmlFor="dark" className={buttonClassName} onClick={() => setThemeState("dark")}>
-							<RadioGroupItem value="dark" id="dark" className="sr-only" aria-label="dark theme" />
-							<Moon className={cn("size-4", iconClassName)} />
-						</Label>
+					<TooltipTrigger
+						render={
+							<Label
+								htmlFor="dark"
+								className={buttonClassName}
+								onClick={() => setThemeState("dark")}
+							/>
+						}
+					>
+						<RadioGroupItem value="dark" id="dark" className="sr-only" aria-label="dark theme" />
+						<MoonIcon className={cn("size-4", iconClassName)} />
 					</TooltipTrigger>
 					<TooltipContent side="bottom">
 						<p>Dark</p>
@@ -111,20 +119,22 @@ export function ModeToggle({
 				</Tooltip>
 
 				<Tooltip>
-					<TooltipTrigger asChild>
-						<Label
-							htmlFor="system"
-							className={buttonClassName}
-							onClick={() => setThemeState("system")}
-						>
-							<RadioGroupItem
-								value="system"
-								id="system"
-								className="sr-only"
-								aria-label="system theme"
+					<TooltipTrigger
+						render={
+							<Label
+								htmlFor="system"
+								className={buttonClassName}
+								onClick={() => setThemeState("system")}
 							/>
-							<LaptopIcon className={cn("size-4", iconClassName)} />
-						</Label>
+						}
+					>
+						<RadioGroupItem
+							value="system"
+							id="system"
+							className="sr-only"
+							aria-label="system theme"
+						/>
+						<LaptopIcon className={cn("size-4", iconClassName)} />
 					</TooltipTrigger>
 					<TooltipContent side="bottom">
 						<p>System</p>

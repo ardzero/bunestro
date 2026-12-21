@@ -46,11 +46,54 @@ function getVersion(): string {
 	}
 }
 
+const SHADCN_CREATE_URL = "https://ui.shadcn.com/create?template=astro";
+
+const PATCHED_BUTTON_BLOCK = `type ButtonProps = VariantProps<typeof buttonVariants> &
+	(
+		| (ButtonPrimitive.Props & { href?: never })
+		| (React.ComponentProps<"a"> & {
+				href: string;
+		  })
+	);
+
+function Button({
+	className,
+	variant = "default",
+	size = "default",
+	children,
+	...props
+}: ButtonProps) {
+	if ("href" in props && props.href !== undefined) {
+		return (
+			<a
+				data-slot="button"
+				className={cn(buttonVariants({ variant, size }), className)}
+				{...props}
+			>
+				{children}
+			</a>
+		);
+	}
+
+	return (
+		<ButtonPrimitive
+			data-slot="button"
+			className={cn(buttonVariants({ variant, size, className }))}
+			{...props}
+		>
+			{children}
+		</ButtonPrimitive>
+	);
+}
+
+export { Button, buttonVariants }`;
+
 interface CliArguments {
 	_: (string | number)[];
 	y: boolean;
 	git?: boolean;
 	install?: boolean;
+	preset?: string;
 	cursor?: boolean;
 	vscode?: boolean;
 	t3?: boolean;
@@ -184,6 +227,316 @@ async function promptForProjectName(): Promise<string> {
 	return response as string;
 }
 
+function normalizePresetInput(raw: string | undefined): string {
+	const trimmed = (raw ?? "").trim();
+	if (!trimmed) return "";
+
+	// Support pasting "--preset b27GdQLS" directly from the shadcn theme creator button
+	const withoutFlag = trimmed.replace(/^--preset(?:=|\s+)/, "").trim();
+
+	if (/^https?:\/\//i.test(withoutFlag)) {
+		try {
+			const parsed = new URL(withoutFlag);
+			const presetParam = parsed.searchParams.get("preset")?.trim();
+			if (presetParam) return presetParam;
+		} catch {
+			// fall through to validation
+		}
+	}
+
+	return withoutFlag;
+}
+
+function validatePresetInput(value: string | undefined): string | undefined {
+	if (!value || !value.trim()) return;
+
+	const normalized = normalizePresetInput(value);
+	if (/^https?:\/\//i.test(normalized)) {
+		return "Paste a preset ID (e.g. b27GdQLS) or a ui.shadcn.com/create?preset=... URL";
+	}
+	if (!/^[a-zA-Z0-9_-]+$/.test(normalized)) {
+		return "Preset ID should only contain letters, numbers, hyphens, or underscores";
+	}
+}
+
+function getShadcnApplyCommand(
+	packageManager: PackageManager,
+	preset: string,
+): { command: string; args: string[] } {
+	const shadcnArgs = ["shadcn@latest", "apply", "--preset", preset, "-y"];
+
+	if (packageManager === "bun") {
+		return { command: "bunx", args: ["--bun", ...shadcnArgs] };
+	}
+	if (packageManager === "pnpm") {
+		return { command: "pnpm", args: ["dlx", ...shadcnArgs] };
+	}
+	return { command: "npx", args: shadcnArgs };
+}
+
+type AstroFontEntry = {
+	name: string;
+	cssVariable: string;
+	weights: string[];
+	fallback: string;
+};
+
+const GENERIC_FONT_FAMILIES = new Set([
+	"sans-serif",
+	"serif",
+	"monospace",
+	"cursive",
+	"fantasy",
+	"system-ui",
+	"ui-sans-serif",
+	"ui-serif",
+	"ui-monospace",
+	"ui-rounded",
+	"emoji",
+	"math",
+	"fangsong",
+]);
+
+function slugifyFontName(name: string): string {
+	return name
+		.toLowerCase()
+		.replace(/[^a-z0-9]+/g, "-")
+		.replace(/^-|-$/g, "");
+}
+
+function getDefaultFallbackForSlot(slot: string): string {
+	if (slot === "mono") return "monospace";
+	if (slot === "serif") return "serif";
+	return "sans-serif";
+}
+
+function resolveFontWeightsFromInstalledPackage(
+	projectRoot: string,
+	fontsourcePackages: string[],
+	slug: string,
+): string[] {
+	const candidates = [
+		...fontsourcePackages.filter((pkg) => pkg.endsWith(`/${slug}`)),
+		`@fontsource-variable/${slug}`,
+		`@fontsource/${slug}`,
+	];
+
+	for (const pkg of new Set(candidates)) {
+		const pkgDir = resolve(projectRoot, "node_modules", pkg);
+		if (!existsSync(pkgDir)) continue;
+
+		// Variable fontsource packages declare exact min/max weight range in index.css (e.g. "300 900").
+		const indexCssPath = resolve(pkgDir, "index.css");
+		if (existsSync(indexCssPath)) {
+			try {
+				const css = readFileSync(indexCssPath, "utf-8");
+				const rangeMatch = css.match(/font-weight:\s*(\d+\s+\d+)\s*;/);
+				if (rangeMatch?.[1]) {
+					return [rangeMatch[1]];
+				}
+			} catch {
+				// ignore and fall through to metadata.json
+			}
+		}
+
+		const metadataPath = resolve(pkgDir, "metadata.json");
+		if (existsSync(metadataPath)) {
+			try {
+				const metadata = JSON.parse(readFileSync(metadataPath, "utf-8")) as {
+					weights?: unknown;
+				};
+				if (Array.isArray(metadata.weights) && metadata.weights.length > 0) {
+					return metadata.weights.map(String);
+				}
+			} catch {
+				// ignore malformed metadata
+			}
+		}
+	}
+
+	return ["400", "500", "600", "700"];
+}
+
+function removeFontsourcePackagesFromPackageJson(projectRoot: string, packages: string[]): void {
+	const packageJsonPath = resolve(projectRoot, "package.json");
+	if (!existsSync(packageJsonPath)) return;
+
+	try {
+		const packageJson = JSON.parse(readFileSync(packageJsonPath, "utf-8")) as Record<
+			string,
+			unknown
+		>;
+		let changed = false;
+		for (const section of ["dependencies", "devDependencies"]) {
+			const deps = packageJson[section];
+			if (!deps || typeof deps !== "object") continue;
+			const record = deps as Record<string, unknown>;
+			for (const pkg of packages) {
+				if (pkg in record) {
+					delete record[pkg];
+					changed = true;
+				}
+			}
+		}
+		if (changed) {
+			writeFileSync(packageJsonPath, JSON.stringify(packageJson, null, "\t") + "\n");
+		}
+	} catch {
+		// ignore package.json cleanup errors
+	}
+}
+
+// Convert @fontsource imports added by `shadcn apply` into Astro's Fonts API config + <Font /> preloads.
+async function convertPresetFontsToAstroApi(
+	projectRoot: string,
+	packageManager: PackageManager,
+	shouldInstall: boolean,
+): Promise<boolean> {
+	const globalCssPath = resolve(projectRoot, "src/styles/global.css");
+	const astroConfigPath = resolve(projectRoot, "astro.config.mjs");
+	const layoutPath = resolve(projectRoot, "src/layouts/Layout.astro");
+
+	if (!existsSync(globalCssPath) || !existsSync(astroConfigPath) || !existsSync(layoutPath)) {
+		return false;
+	}
+
+	const globalCss = readFileSync(globalCssPath, "utf-8");
+	const astroConfig = readFileSync(astroConfigPath, "utf-8");
+	const layout = readFileSync(layoutPath, "utf-8");
+
+	const fontsourceImportPattern =
+		/^@import\s+["'](@fontsource(?:-variable)?\/[^"']+)["'];?\r?\n?/gm;
+	const fontsourcePackages = Array.from(
+		new Set(Array.from(globalCss.matchAll(fontsourceImportPattern), (match) => match[1])),
+	);
+	if (fontsourcePackages.length === 0) return false;
+
+	const themeBlockMatch = globalCss.match(/@theme\s+inline\s*\{[\s\S]*?\}/);
+	if (!themeBlockMatch) return false;
+
+	const astroConfigMarkerPattern = /\/\/ bunestro:fonts:start[\s\S]*?\/\/ bunestro:fonts:end/;
+	const layoutMarkerPattern = /<!-- bunestro:fonts:start -->[\s\S]*?<!-- bunestro:fonts:end -->/;
+	if (!astroConfigMarkerPattern.test(astroConfig) || !layoutMarkerPattern.test(layout)) {
+		return false;
+	}
+
+	const fontsByVar = new Map<string, AstroFontEntry>();
+	const updatedThemeBlock = themeBlockMatch[0].replace(
+		/(--font-(sans|heading|serif|mono)\s*:\s*)([^;]+)(;)/g,
+		(fullMatch, prefix: string, slot: string, rawValue: string, suffix: string) => {
+			const trimmedValue = rawValue.trim();
+			if (trimmedValue.startsWith("var(")) return fullMatch;
+
+			const tokens = trimmedValue
+				.split(",")
+				.map((token) => token.trim().replace(/^["']|["']$/g, ""))
+				.filter(Boolean);
+			if (tokens.length === 0) return fullMatch;
+
+			const primaryName = tokens[0].replace(/\s+Variable$/i, "").trim();
+			if (!primaryName || GENERIC_FONT_FAMILIES.has(primaryName.toLowerCase())) {
+				return fullMatch;
+			}
+
+			const slug = slugifyFontName(primaryName);
+			if (!slug) return fullMatch;
+
+			const lastToken = tokens.at(-1)?.toLowerCase() ?? "";
+			const fallback = GENERIC_FONT_FAMILIES.has(lastToken)
+				? lastToken
+				: getDefaultFallbackForSlot(slot);
+			const cssVariable = `--font-${slug}`;
+
+			if (!fontsByVar.has(cssVariable)) {
+				const weights = resolveFontWeightsFromInstalledPackage(
+					projectRoot,
+					fontsourcePackages,
+					slug,
+				);
+				fontsByVar.set(cssVariable, { name: primaryName, cssVariable, weights, fallback });
+			}
+
+			return `${prefix}var(${cssVariable})${suffix}`;
+		},
+	);
+
+	const astroFonts = Array.from(fontsByVar.values());
+	if (astroFonts.length === 0) return false;
+
+	const updatedCss = globalCss
+		.replace(fontsourceImportPattern, "")
+		.replace(themeBlockMatch[0], updatedThemeBlock);
+
+	const fontsConfigEntries = astroFonts
+		.map(
+			(font) =>
+				`\t\t{\n\t\t\tprovider: fontProviders.fontsource(),\n\t\t\tname: ${JSON.stringify(font.name)},\n\t\t\tcssVariable: ${JSON.stringify(font.cssVariable)},\n\t\t\tweights: [${font.weights.map((weight) => JSON.stringify(weight)).join(", ")}],\n\t\t\tfallbacks: [${JSON.stringify(font.fallback)}],\n\t\t},`,
+		)
+		.join("\n");
+
+	const updatedAstroConfig = astroConfig.replace(
+		astroConfigMarkerPattern,
+		`// bunestro:fonts:start\n${fontsConfigEntries}\n\t\t// bunestro:fonts:end`,
+	);
+
+	const layoutFontTags = astroFonts
+		.map((font) => `\t\t<Font cssVariable=${JSON.stringify(font.cssVariable)} preload />`)
+		.join("\n");
+
+	const updatedLayout = layout.replace(
+		layoutMarkerPattern,
+		`<!-- bunestro:fonts:start -->\n${layoutFontTags}\n\t\t<!-- bunestro:fonts:end -->`,
+	);
+
+	writeFileSync(globalCssPath, updatedCss);
+	writeFileSync(astroConfigPath, updatedAstroConfig);
+	writeFileSync(layoutPath, updatedLayout);
+
+	if (shouldInstall) {
+		const removeSubcommand = packageManager === "npm" ? "uninstall" : "remove";
+		try {
+			await execa(packageManager, [removeSubcommand, ...fontsourcePackages], {
+				cwd: projectRoot,
+				stdio: "pipe",
+			});
+		} catch {
+			removeFontsourcePackagesFromPackageJson(projectRoot, fontsourcePackages);
+		}
+	} else {
+		removeFontsourcePackagesFromPackageJson(projectRoot, fontsourcePackages);
+	}
+
+	return true;
+}
+
+// Re-apply Bunestro's href link support after `shadcn apply` overwrites src/components/ui/button.tsx.
+function patchButtonForHref(projectRoot: string): boolean {
+	const buttonPath = resolve(projectRoot, "src/components/ui/button.tsx");
+	if (!existsSync(buttonPath)) return false;
+
+	const content = readFileSync(buttonPath, "utf-8");
+	if (content.includes('React.ComponentProps<"a">') && content.includes('"href" in props')) {
+		return true;
+	}
+
+	const buttonBlockPattern =
+		/function Button\([\s\S]*?export\s*\{\s*Button\s*,\s*buttonVariants\s*\};?/;
+	if (!buttonBlockPattern.test(content)) {
+		return false;
+	}
+
+	let updated = content.replace(buttonBlockPattern, `${PATCHED_BUTTON_BLOCK};`);
+	if (!/import\s+\*\s+as\s+React\s+from\s+["']react["']/.test(updated)) {
+		updated = `import * as React from "react";\n${updated}`;
+	}
+	if (!updated.startsWith("// This component is patched")) {
+		updated = `// This component is patched to also support \`href\` links alongside Base UI ButtonPrimitive.\n${updated}`;
+	}
+
+	writeFileSync(buttonPath, updated);
+	return true;
+}
+
 function showHelp(): void {
 	console.clear();
 	p.intro(color.bgCyan(color.black(" create-bunestro ")));
@@ -194,6 +547,7 @@ function showHelp(): void {
 	p.note(
 		`${color.cyan("bun create bunestro my-app")}\n  Create a new project with interactive prompts\n\n` +
 			`${color.cyan("bun create bunestro my-app -y")}\n  Create with all defaults (install deps, init git)\n\n` +
+			`${color.cyan("bun create bunestro my-app --preset b27GdQLS")}\n  Create and apply a shadcn theme creator preset\n\n` +
 			`${color.cyan("bun create bunestro my-app --cursor --git")}\n  Create and open in Cursor with git initialized\n\n` +
 			`${color.cyan("bun create bunestro my-app --no-install")}\n  Create without installing dependencies`,
 		"Examples",
@@ -201,6 +555,9 @@ function showHelp(): void {
 
 	console.log(color.bold("\nOptions:"));
 	console.log(`  ${color.cyan("-y, --yes")}              Skip all prompts and use defaults`);
+	console.log(
+		`  ${color.cyan("--preset <id>")}          Apply a shadcn preset ID or URL from ui.shadcn.com/create`,
+	);
 	console.log(`  ${color.cyan("--git")}                  Initialize git repository`);
 	console.log(`  ${color.cyan("--no-git")}               Skip git initialization`);
 	console.log(`  ${color.cyan("--install")}              Install dependencies`);
@@ -231,6 +588,11 @@ const argv = yargs(hideBin(process.argv))
 	.option("install", {
 		type: "boolean",
 		description: "Install dependencies",
+		default: undefined,
+	})
+	.option("preset", {
+		type: "string",
+		description: "Apply a shadcn preset ID or URL from ui.shadcn.com/create",
 		default: undefined,
 	})
 	.option("cursor", {
@@ -509,6 +871,79 @@ async function main(): Promise<void> {
 			}
 
 			shouldInstall = false; // Update flag for success message
+		}
+	}
+
+	// Shadcn theme preset (optional)
+	let presetId = "";
+	if (argv.preset !== undefined) {
+		const presetValidationError = validatePresetInput(argv.preset);
+		if (presetValidationError) {
+			if (argv.y) {
+				p.cancel(`Invalid --preset value: ${presetValidationError}`);
+				process.exit(1);
+			}
+			p.log.error(presetValidationError);
+			const presetResponse = await p.text({
+				message: `Enter a shadcn preset ID from ${color.underline(SHADCN_CREATE_URL)} (leave blank for default):`,
+				placeholder: "e.g. b27GdQLS",
+				defaultValue: "",
+				validate: validatePresetInput,
+			});
+
+			if (p.isCancel(presetResponse)) {
+				p.cancel("Operation cancelled");
+				process.exit(0);
+			}
+
+			presetId = normalizePresetInput(String(presetResponse ?? ""));
+		} else {
+			presetId = normalizePresetInput(argv.preset);
+		}
+	} else if (!argv.y) {
+		const presetResponse = await p.text({
+			message: `Shadcn preset ID from ${color.underline(SHADCN_CREATE_URL)} (leave blank for default):`,
+			placeholder: "e.g. b27GdQLS",
+			defaultValue: "",
+			validate: validatePresetInput,
+		});
+
+		if (p.isCancel(presetResponse)) {
+			p.cancel("Operation cancelled");
+			process.exit(0);
+		}
+
+		presetId = normalizePresetInput(String(presetResponse ?? ""));
+	}
+
+	if (presetId) {
+		const { command, args } = getShadcnApplyCommand(packageManager, presetId);
+		s.start(`Applying shadcn preset (${presetId})`);
+		try {
+			await execa(command, args, {
+				cwd: projectRoot,
+				stdio: "pipe",
+			});
+			const buttonPatched = patchButtonForHref(projectRoot);
+			await convertPresetFontsToAstroApi(projectRoot, packageManager, Boolean(shouldInstall));
+			s.stop(`Applied shadcn preset (${presetId})`);
+			if (!buttonPatched) {
+				p.log.warn(
+					"Preset applied, but src/components/ui/button.tsx could not be auto-patched for href links.",
+				);
+			}
+		} catch (error) {
+			s.stop(`Failed to apply shadcn preset (${presetId})`);
+			const message = getErrorMessage(error);
+			p.log.warn("Could not apply the shadcn preset automatically.");
+			p.log.info(message);
+			p.log.info("You can apply it manually later by running:");
+			const manualCommand = `${command} ${args.join(" ")}`;
+			if (!useCurrentDir) {
+				p.log.info(`  cd ${projectName} && ${manualCommand}`);
+			} else {
+				p.log.info(`  ${manualCommand}`);
+			}
 		}
 	}
 

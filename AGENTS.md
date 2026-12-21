@@ -60,6 +60,9 @@ The rest of this document is meant to help you navigate the codebase and make ch
 - Build accessibility in by default (`aria-label`, keyboard handlers, focusable controls where not already handled by the headless ui).
 - Skip comments that restate the code. Write a short comment only for a constraint, quirk, or non-obvious invariant.
 - Keep `src/components/ui/` owning base primitive styles instead of restyling primitives from scratch at call sites.
+- UI components use Base UI with shadcn (or if it's a custom component, the api should still be shadcn style api).
+- Use `@solar-icons/react/bold-duotone` (Bold Duotone) for icons. Shadcn's `components.json` does not support Solar Icons natively, so swap icon imports to `@solar-icons/react/bold-duotone` when adding new shadcn components.
+- Fonts are loaded via Astro's Fonts API (`astro.config.mjs` + `<Font />` in `src/layouts/Layout.astro`). Keep the `bunestro:fonts:start` / `bunestro:fonts:end` markers intact so `create-bunestro --preset` can convert shadcn preset fonts automatically.
 - Never open a PR unless explicitly asked.
 - If a rule here fights the task in front of you, say so loudly and get sign-off before breaking it.
 

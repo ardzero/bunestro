@@ -2,7 +2,7 @@
 import Layout from "@/layouts/Layout.astro";
 
 // icons
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeftIcon } from "@solar-icons/react/bold-duotone";
 // components
 import { Button } from "@/components/ui/button";
 ---
@@ -18,16 +18,12 @@ import { Button } from "@/components/ui/button";
 			</code>
 		</div>
 		<div class="flex flex-wrap items-center justify-center gap-4">
-			<Button className="group mt-10">
-				<a href="/" class="flex items-center gap-2 font-semibold">
-					<ArrowLeft
-						className="opacity-80 transition-transform group-hover:-translate-x-0.5"
-						size={16}
-						strokeWidth={2}
-						aria-hidden="true"
-					/>
-					Return to Home
-				</a>
+			<Button href="/" className="group mt-10 font-semibold">
+				<ArrowLeftIcon
+					className="size-4 opacity-80 transition-transform group-hover:-translate-x-0.5"
+					aria-hidden="true"
+				/>
+				Return to Home
 			</Button>
 		</div>
 	</div>

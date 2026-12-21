@@ -1,10 +1,4 @@
 import { siteData } from "@/lib/data/siteData";
-import { clsx, type ClassValue } from "clsx";
-import { twMerge } from "tailwind-merge";
-
-export function cn(...inputs: ClassValue[]) {
-	return twMerge(clsx(inputs));
-}
 
 // returns the base url with https:// if it doesn't have it
 export const getBaseUrl = (path?: string): string => {

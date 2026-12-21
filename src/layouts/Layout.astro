@@ -1,8 +1,8 @@
 ---
 import "@/styles/global.css";
 import { Font } from "astro:assets";
-// custom fonts https://docs.astro.build/en/guides/fonts/
-// you can change the default font by changing --font-sans in global.css
+// Fonts are loaded via Astro's Fonts API in astro.config.mjs (https://docs.astro.build/en/guides/fonts/)
+// Change the default body/heading font via --font-sans / --font-heading in src/styles/global.css
 
 // https://docs.astro.build/en/guides/view-transitions/#trigger-navigation
 import { ClientRouter } from "astro:transitions";
@@ -33,8 +33,9 @@ const { pageLoader = true, applicationContext, ...metadataProps }: Props = Astro
 		<!-- seo and open graph metadata -->
 
 		<!-- fonts -->
-		<!-- <Font cssVariable="--font-inter" preload /> -->
-		<Font cssVariable="--font-satoshi" preload />
+		<!-- bunestro:fonts:start -->
+		<Font cssVariable="--font-figtree" preload />
+		<!-- bunestro:fonts:end -->
 		<!-- meta data  (seo and open graph metadata) -->
 		<Metadata {...metadataProps} />
 		<!-- application context json (for product seo) -->

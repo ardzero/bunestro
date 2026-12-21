@@ -1,12 +1,12 @@
 // https://docs.astro.build/en/guides/images/#svgcomponent-type
 import type { SvgComponent } from "astro/types";
-import type { LucideIcon } from "lucide-react";
+import type { Icon as SolarIcon } from "@solar-icons/react/lib/types";
 // import type * as React from 'react';
 
 export type TLink = {
 	label: string;
 	href: string;
-	Icon?: LucideIcon | React.ComponentType<React.HTMLAttributes<SVGElement>> | SvgComponent;
+	Icon?: SolarIcon | React.ComponentType<React.HTMLAttributes<SVGElement>> | SvgComponent;
 	external?: boolean;
 };
 

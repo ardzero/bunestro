@@ -23,14 +23,18 @@ bun create bunestro my-app
 The CLI will ask you:
 
 1. **Install dependencies?** (yes/no)
-2. **Initialize git repository?** (yes/no)
-3. **Open in editor?** (Cursor / VS Code / T3 Code / Skip)
+2. **Shadcn preset ID** from [ui.shadcn.com/create](https://ui.shadcn.com/create?template=astro) (optional, leave blank for default)
+3. **Initialize git repository?** (yes/no)
+4. **Open in editor?** (Cursor / VS Code / T3 Code / Skip)
 
 ### Quick Setup
 
 ```bash
 # Use defaults (install deps, init git)
 bun create bunestro my-app -y
+
+# Apply a shadcn theme creator preset (ID, "--preset <id>", or URL)
+bun create bunestro my-app --preset b27GdQLS
 
 # Open in editor after creation
 bun create bunestro my-app --cursor
@@ -47,16 +51,17 @@ bun create bunestro my-app -y --cursor
 
 ### Available Flags
 
-| Flag                         | Description                                                |
-| :--------------------------- | :--------------------------------------------------------- |
-| `-y`                         | Skip all prompts and use defaults (install deps, init git) |
-| `--install` / `--no-install` | Install or skip installing dependencies                    |
-| `--git` / `--no-git`         | Initialize or skip git repository                          |
-| `--cursor`                   | Open project in Cursor after creation                      |
-| `--vscode`                   | Open project in VS Code after creation                     |
-| `--t3`                       | Open project in T3 Code after creation                     |
-| `-h, --help`                 | Show help message with examples                            |
-| `-v, --version`              | Show version number                                        |
+| Flag                         | Description                                                                                                |
+| :--------------------------- | :--------------------------------------------------------------------------------------------------------- |
+| `-y`                         | Skip all prompts and use defaults (install deps, init git)                                                 |
+| `--preset <id>`              | Apply a shadcn preset ID or URL (auto-converts fonts to Astro Fonts API and keeps `Button` `href` support) |
+| `--install` / `--no-install` | Install or skip installing dependencies                                                                    |
+| `--git` / `--no-git`         | Initialize or skip git repository                                                                          |
+| `--cursor`                   | Open project in Cursor after creation                                                                      |
+| `--vscode`                   | Open project in VS Code after creation                                                                     |
+| `--t3`                       | Open project in T3 Code after creation                                                                     |
+| `-h, --help`                 | Show help message with examples                                                                            |
+| `-v, --version`              | Show version number                                                                                        |
 
 ## CLI Features
 
@@ -108,7 +113,8 @@ If the editor fails to open, the CLI explains why (e.g. the `code` / `cursor` / 
 The template comes with:
 
 - **Astro 7** with React integration
-- **Tailwind CSS** + **Shadcn UI** components
+- **Tailwind CSS** + **shadcn/ui** components on **Base UI**
+- **Solar Icons** (Bold Duotone)
 - **Tailwind Motion** for smooth animations
 - **Theme support** (dark/light mode)
 - **Custom utilities** - QR code gen, string shortener, image optimization, etc.

@@ -1,5 +1,5 @@
 import { cn } from "@/lib/utils";
-import { Copy, Check } from "lucide-react";
+import { CheckIcon, CopyIcon } from "@solar-icons/react/bold-duotone";
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
 
@@ -21,15 +21,15 @@ export function Term({ className }: TTerm) {
 			<code className="rounded-md border bg-muted/50 p-2 px-3 text-sm">
 				bun create bunestro@latest
 			</code>
-			<Button size="icon" onClick={handleCopy}>
+			<Button size="icon" onClick={handleCopy} aria-label={copied ? "Copied" : "Copy command"}>
 				<div className="relative h-4 w-4">
-					<Copy
-						className={`absolute inset-0 transition-all duration-200 ${
+					<CopyIcon
+						className={`absolute inset-0 size-4 transition-all duration-200 ${
 							copied ? "scale-50 rotate-90 opacity-0" : "scale-100 rotate-0 opacity-100"
 						}`}
 					/>
-					<Check
-						className={`absolute inset-0 transition-all duration-200 ${
+					<CheckIcon
+						className={`absolute inset-0 size-4 transition-all duration-200 ${
 							copied ? "scale-100 rotate-0 opacity-100" : "scale-50 -rotate-90 opacity-0"
 						}`}
 					/>

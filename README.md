@@ -28,6 +28,9 @@ bun create bunestro@latest my-app
 # Skip all prompts, use defaults
 bun create bunestro@latest my-app -y
 
+# Apply a custom shadcn theme creator preset (https://ui.shadcn.com/create?template=astro)
+bun create bunestro@latest my-app --preset b27GdQLS
+
 # Open in editor after creation
 bun create bunestro@latest my-app --cursor
 bun create bunestro@latest my-app --vscode
@@ -90,7 +93,8 @@ npm run dev
 - Astro 7
 - Tailwind CSS v4
 - React Integration
-- [Shadcn](https://ui.shadcn.com/) components
+- [shadcn/ui](https://ui.shadcn.com/) components on [Base UI](https://base-ui.com/)
+- [Solar Icons](https://solar-icons.vercel.app/icons) (Bold Duotone)
 - Custom utility components
 - Theme support (dark and light mode)
 - Tailwind CSS animations using [tailwindcss-motion](https://docs.rombo.co/tailwind)
@@ -102,7 +106,7 @@ npm run dev
 ## Config
 
 - Data `src/lib/data/*`
-- Configure colors in `src/styles/globals.css`
+- Configure colors in `src/styles/global.css`
 - Configure default metadata and title `src/lib/data/siteData.ts`
 - Types `src/types/`
 
