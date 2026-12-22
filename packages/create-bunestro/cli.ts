@@ -1143,7 +1143,10 @@ async function main(): Promise<void> {
 				);
 				p.log.info(getInstallHint());
 			} else {
-				const reason = String(getErrorProp(error, "shortMessage") ?? getErrorMessage(error)).trim();
+				const shortMessage = getErrorProp(error, "shortMessage");
+				const reason = (
+					typeof shortMessage === "string" ? shortMessage : getErrorMessage(error)
+				).trim();
 				p.log.warn(`Could not open ${editorName}: \`${editorCommandLine}\` failed.`);
 				p.log.info(`Reason: ${reason}`);
 			}
