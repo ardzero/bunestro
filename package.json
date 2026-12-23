@@ -18,7 +18,8 @@
 		"verify": "bun run format:check && bun run lint && bun run typecheck",
 		"check:unused": "knip",
 		"generate:icons": "bun scripts/generate-icons.ts",
-		"setup:fonts": "bun scripts/setup-fonts.ts"
+		"setup:fonts": "bun scripts/setup-fonts.ts",
+		"shot": "bun scripts/shot.ts"
 	},
 	"dependencies": {
 		"@astrojs/react": "7.1.10",
@@ -45,6 +46,7 @@
 		"oxfmt": "^0.83.0",
 		"oxlint": "^1.98.0",
 		"picocolors": "^1.1.1",
+		"playwright-core": "^1.66.1",
 		"shadcn": "^4.24.1",
 		"sharp": "^0.35.6",
 		"tailwindcss-motion": "^1.1.1",

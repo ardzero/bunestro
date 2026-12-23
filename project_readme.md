@@ -38,6 +38,7 @@ npm run dev
 | `bun run build`           | Build your production site to `./dist/`                 |
 | `bun run preview`         | Preview your build locally, before deploying            |
 | `bun run setup:fonts`     | Scan `src/assets/fonts/` and configure Astro + Tailwind |
+| `bun run shot /route`     | Screenshot a route (mobile + desktop) and report errors |
 | `bun run verify`          | Run format check, lint, and typecheck in one command    |
 | `bun run format`          | Format files with Oxfmt                                 |
 | `bun run lint`            | Lint files with Oxlint (`lint:fix` to auto-fix)         |

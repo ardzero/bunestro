@@ -25,6 +25,23 @@ The rest of this document is meant to help you navigate the codebase and make ch
 - Before handing back or pushing, run `bun run verify` (runs `oxfmt --check`, `oxlint`, and `astro sync && bun check`).
 - Run `bun run build` when changing Astro config, dependencies, layouts, pages, or assets.
 - Auto-fix formatting and lint with `bun run format` and `bun run lint:fix`.
+- Start the dev server with `bun run dev --background`. Use `bun run astro dev status`, `logs` and `stop` to check, read and stop it (they only touch this project's server). Restart it after `bun add`, or pages fail with `504 Outdated Optimize Dep`.
+- For UI changes, look before you hand back: with the dev server running, `bun run shot /route` saves mobile and desktop screenshots to `.shots/` and prints the HTTP status and any console or hydration errors. Read the images, fix what's off, then shoot again. Add `--dark` for dark mode and `--base` for another port.
+
+## Astro gotchas
+
+- `<ClientRouter />` is on, so a page `<script>` runs once per visit, not once per navigation. Put setup that touches page elements (observers, listeners, animations) inside `document.addEventListener("astro:page-load", ...)`.
+- Prefer an Astro component with a small `<script>` over a React island for static content. Use `client:visible` for islands below the fold, and `client:load` only for what must work at first paint.
+- Invalid HTML nesting (`<p>` or `<div>` inside `<p>`, a link inside a link) makes the browser rewrite the DOM, which breaks hydration. `bun run shot` reports these errors.
+
+## Assets and media
+
+- Put images in `src/assets/` and render them with `Img.astro`, so they're optimized at build time. Download remote images into the repo instead of hotlinking them or optimizing them at runtime. `public/` is served as is.
+- Keep each committed image under ~500 KB and each video under ~5 MB. Re-encode video to 720p AV1 with an H.264 fallback: `ffmpeg -i in.mp4 -vf scale=-2:720 -an -c:v libsvtav1 -crf 35 out.webm` and `ffmpeg -i in.mp4 -vf scale=-2:720 -an -c:v libx264 -crf 28 -preset slow -movflags +faststart out.mp4`.
+
+## Upgrades
+
+- Don't bump major versions (Astro, React, Tailwind) or swap libraries unless the developer asks. Put each upgrade in its own commit so it can be reverted alone.
 
 ## Pull requests
 

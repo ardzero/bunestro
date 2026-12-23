@@ -36,6 +36,8 @@ The rest of this document is meant to help you navigate the codebase and make ch
 - Run `bun run build` when changing Astro config, dependencies, layouts, pages, or assets.
 - When touching `packages/create-bunestro/`, also run `bun run --cwd packages/create-bunestro typecheck && bun run --cwd packages/create-bunestro build`.
 - Auto-fix formatting and lint with `bun run format` and `bun run lint:fix`.
+- For UI changes, start `bun run dev --background`, then `bun run shot /route` and read the screenshots in `.shots/` before handing back. Stop the server with `bun run astro dev stop`.
+- Scaffold rules (Astro gotchas, media budget, upgrades) live in `project_agents.md`. They apply here too.
 
 ## Pull requests
 
