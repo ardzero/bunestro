@@ -32,7 +32,8 @@ The rest of this document is meant to help you navigate the codebase and make ch
 
 ## Verifying
 
-- Before handing back or pushing, run `bun run verify` (runs `oxfmt --check`, `oxlint`, and `astro sync && bun check`).
+- Before handing back or pushing, run `bun run verify` (runs `oxfmt --check`, `oxlint`, and `astro sync && bun check`). Use `bun run verify:changed` for a faster loop while iterating (format and lint only the changed files).
+- Run `bun run check:unused` (knip) after removing or moving code.
 - Run `bun run build` when changing Astro config, dependencies, layouts, pages, or assets.
 - When touching `packages/create-bunestro/`, also run `bun run --cwd packages/create-bunestro typecheck && bun run --cwd packages/create-bunestro build`.
 - Auto-fix formatting and lint with `bun run format` and `bun run lint:fix`.

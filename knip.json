@@ -1,5 +1,12 @@
 {
 	"$schema": "./node_modules/knip/schema.json",
+	"entry": [
+		"src/components/ui/**/*.{ts,tsx,astro}",
+		"src/components/utils/**/*.{ts,tsx,astro}",
+		"src/hooks/**/*.{ts,tsx}",
+		"src/lib/**/*.{ts,tsx}",
+		"src/types/**/*.{ts,tsx}"
+	],
 	"ignore": ["packages/**"],
-	"ignoreDependencies": ["@astrojs/check"]
+	"ignoreDependencies": ["@astrojs/check", "baseline-browser-mapping"]
 }

@@ -37,6 +37,9 @@ jobs:
       - name: Format, lint, and typecheck
         run: bun run verify
 
+      - name: Unused code (knip)
+        run: bun run check:unused
+
       - name: Build site
         run: bun run build
 

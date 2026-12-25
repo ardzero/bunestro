@@ -22,7 +22,8 @@ The rest of this document is meant to help you navigate the codebase and make ch
 
 ## Verifying
 
-- Before handing back or pushing, run `bun run verify` (runs `oxfmt --check`, `oxlint`, and `astro sync && bun check`).
+- Before handing back or pushing, run `bun run verify` (runs `oxfmt --check`, `oxlint`, and `astro sync && bun check`). Use `bun run verify:changed` for a faster loop while iterating (format and lint only the changed files).
+- Run `bun run check:unused` (knip) after removing or moving code.
 - Run `bun run build` when changing Astro config, dependencies, layouts, pages, or assets.
 - Auto-fix formatting and lint with `bun run format` and `bun run lint:fix`.
 - Start the dev server with `bun run dev --background`. Use `bun run astro dev status`, `logs` and `stop` to check, read and stop it (they only touch this project's server). Restart it after `bun add`, or pages fail with `504 Outdated Optimize Dep`.
